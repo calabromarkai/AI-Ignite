@@ -250,6 +250,49 @@
       .wordmark { font-size: calc((100vw - 32px) / 3.3); }
       .footer-bottom { flex-direction: column; }
     }
+    /* ── CORPORATE FINISH (layered over the base styles above) ── */
+    :root { --radius: 8px; }
+    .hero {
+      border-radius: 0;
+      padding-bottom: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      background:
+        radial-gradient(45% 70% at 88% 10%, rgba(226,97,31,0.14) 0%, transparent 70%),
+        linear-gradient(180deg, #1A1A1A 0%, #121212 100%);
+    }
+    .hero::after { display: none; }
+    .hero h1 { font-size: clamp(38px, 4.6vw, 62px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.06; max-width: 860px; }
+    .title { font-weight: 600; letter-spacing: -0.025em; }
+    .duo h2, .step h3 { font-weight: 600; }
+
+    .creds {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 80px; border-top: 1px solid rgba(255,255,255,0.10);
+    }
+    .cred { padding: 28px 32px 34px 0; }
+    .cred + .cred { padding-left: 32px; border-left: 1px solid rgba(255,255,255,0.10); }
+    .cred-k { font-family: var(--head); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); margin-bottom: 6px; }
+    .cred-v { font-size: 14.5px; color: #A9A9A9; line-height: 1.55; max-width: 320px; }
+
+    .pain { border-left: 3px solid var(--accent); padding: 26px 30px; }
+
+    .section-light { background: #F5F4F1; color: #1B1B1B; }
+    .section-light .label { color: #1B1B1B; }
+    .section-light .card { background: #FFFFFF; border-color: #E4E1DC; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .section-light .step p { color: #5C5C5C; }
+    .step-num {
+      font-size: 30px; font-weight: 600; letter-spacing: -0.02em;
+      padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid #E4E1DC;
+    }
+
+    .why-photo { filter: grayscale(0.15); }
+    .duo .card-accent { background: var(--card); border-color: var(--line); border-top: 3px solid var(--accent); }
+
+    @media (max-width: 860px) {
+      .creds { grid-template-columns: 1fr; margin-top: 56px; }
+      .cred, .cred + .cred { padding: 20px 0; border-left: none; }
+      .cred + .cred { border-top: 1px solid rgba(255,255,255,0.10); }
+    }
   </style>
 </head>
 <body>
@@ -272,9 +315,15 @@
 
     <div class="hero-body container">
       <div class="label">Growth Partner</div>
-      <h1>You built the business. Let us build the sales <em class="serif">engine.</em></h1>
+      <h1>You built the business. Let us build the sales engine.</h1>
       <p class="hero-sub">I step into your business alongside you to grow revenue: lead generation, sales and marketing. With or without the AI layer.</p>
       <a href="#coffee" class="btn btn-lg">Grab a virtual coffee &rarr;</a>
+
+      <div class="creds">
+        <div class="cred"><div class="cred-k">OrderMate</div><div class="cred-v">Co-founder. Acquired by ASX-listed MSL Solutions.</div></div>
+        <div class="cred"><div class="cred-k">HungryHungry</div><div class="cred-v">Co-founder. Thousands of venues across multiple countries.</div></div>
+        <div class="cred"><div class="cred-k">20+ years</div><div class="cred-v">Building founder-led businesses, now paired with practical AI.</div></div>
+      </div>
     </div>
   </header>
 
@@ -283,23 +332,23 @@
     <div class="container">
       <div class="section-head">
         <div class="label">Sound familiar?</div>
-        <h2 class="title">Growth has stalled, and selling keeps sliding down the <em class="serif">list.</em></h2>
+        <h2 class="title">Growth has stalled, and selling keeps sliding down the list.</h2>
       </div>
       <div class="pains">
-        <div class="card pain"><span class="pain-mark">&rarr;</span><p>Referrals and word of mouth got you here, but growth has flattened.</p></div>
-        <div class="card pain"><span class="pain-mark">&rarr;</span><p>Selling is not your thing, or not what you enjoy, so it keeps sliding down the list.</p></div>
-        <div class="card pain"><span class="pain-mark">&rarr;</span><p>You are spending on marketing without knowing what is actually working.</p></div>
-        <div class="card pain"><span class="pain-mark">&rarr;</span><p>You know who you <em>like</em> working with, but it has never been written down or targeted.</p></div>
+        <div class="card pain"><p>Referrals and word of mouth got you here, but growth has flattened.</p></div>
+        <div class="card pain"><p>Selling is not your thing, or not what you enjoy, so it keeps sliding down the list.</p></div>
+        <div class="card pain"><p>You are spending on marketing without knowing what is actually working.</p></div>
+        <div class="card pain"><p>You know who you <em>like</em> working with, but it has never been written down or targeted.</p></div>
       </div>
     </div>
   </section>
 
   <!-- ── HOW I WORK ── -->
-  <section class="section section-deep" id="how">
+  <section class="section section-light" id="how">
     <div class="container">
       <div class="section-head">
         <div class="label">How I work</div>
-        <h2 class="title">Four steps, and I stay in it with <em class="serif">you.</em></h2>
+        <h2 class="title">Four steps, and I stay in it with you.</h2>
       </div>
       <div class="steps">
         <div class="card step">
@@ -332,7 +381,7 @@
       <div class="why-photo"><img src="Me.jpg" alt="Mark Calabro" loading="lazy" /></div>
       <div class="why-copy">
         <div class="label">Why me</div>
-        <h2 class="title">An operator, not an <em class="serif">agency.</em></h2>
+        <h2 class="title">An operator, not an agency.</h2>
         <p>I am Mark Calabro. I co-founded <strong>OrderMate</strong>, acquired by ASX-listed MSL Solutions, and <strong>HungryHungry</strong>, which grew to thousands of venues across multiple countries. Both were built on strong sales engines.</p>
         <p>Twenty-plus years of building founder-led businesses, now paired with practical AI. I sit on your side of the table.</p>
       </div>
@@ -344,12 +393,12 @@
     <div class="container duo">
       <div class="card">
         <div class="label">With or without AI</div>
-        <h2>AI is a tool, not the starting <em class="serif">point.</em></h2>
+        <h2>AI is a tool, not the starting point.</h2>
         <p>Some businesses need a sharper sales process first. Others are ready to put AI to work across lead gen and follow-up. We start where you are.</p>
       </div>
       <div class="card card-accent">
         <div class="label">For advisors and coaches</div>
-        <h2>You stay the trusted <em class="serif">advisor.</em></h2>
+        <h2>You stay the trusted advisor.</h2>
         <p>If you work with business owners who need to grow revenue, I can step in alongside you and your client. You stay the trusted advisor; I help build and run the engine.</p>
         <a href="#coffee" class="text-link">Introduce a client &rarr;</a>
       </div>
@@ -361,7 +410,7 @@
     <div class="container coffee-grid">
       <div>
         <div class="label">Grab a virtual coffee</div>
-        <h2 class="title">Let's talk about your <em class="serif">growth.</em></h2>
+        <h2 class="title">Let's talk about your growth.</h2>
         <p class="intro">Tell me a little about your business and I will be in touch to set up a 20-minute virtual coffee. Or email <a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a>.</p>
       </div>
       <div>
