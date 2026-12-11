@@ -265,14 +265,6 @@
     .title { font-weight: 600; letter-spacing: -0.025em; }
     .duo h2, .step h3 { font-weight: 600; }
 
-    .creds {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin-top: 80px; border-top: 1px solid rgba(255,255,255,0.10);
-    }
-    .cred { padding: 28px 32px 34px 0; }
-    .cred + .cred { padding-left: 32px; border-left: 1px solid rgba(255,255,255,0.10); }
-    .cred-k { font-family: var(--head); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--text); margin-bottom: 6px; }
-    .cred-v { font-size: 14.5px; color: #A9A9A9; line-height: 1.55; max-width: 320px; }
 
     .pain { border-left: 3px solid var(--accent); padding: 26px 30px; }
 
@@ -288,10 +280,44 @@
     .why-photo { filter: grayscale(0.15); }
     .duo .card-accent { background: var(--card); border-color: var(--line); border-top: 3px solid var(--accent); }
 
+    /* ── CONDENSED (smaller type, less white space) ── */
+    .hero { padding-bottom: 72px; }
+    .hero-body { padding-top: 64px; }
+    .hero h1 { font-size: clamp(32px, 3.6vw, 48px); margin-bottom: 18px; max-width: 760px; }
+    .hero-sub { font-size: 16.5px; margin-bottom: 28px; }
+    .label { font-size: 12px; margin-bottom: 14px; }
+    .title { font-size: clamp(24px, 2.4vw, 32px); }
+    .section { padding: 68px 40px; }
+    .section-head { margin-bottom: 28px; }
+    .step { padding: 24px 24px 26px; }
+    .step-num { font-size: 24px; padding-bottom: 12px; margin-bottom: 16px; }
+    .step h3 { font-size: 18px; margin-bottom: 8px; }
+    .step p { font-size: 14.5px; }
+    .why { grid-template-columns: 280px 1fr; gap: 48px; }
+    .why-copy p { font-size: 16px; margin-top: 14px; }
+    .why-copy p + p { margin-top: 12px; }
+    .pain { padding: 20px 24px; }
+    .pain p { font-size: 15.5px; }
+    .duo .card { padding: 32px 32px; }
+    .duo h2 { font-size: clamp(22px, 2vw, 26px); margin-bottom: 12px; }
+    .duo p { font-size: 15.5px; }
+    .coffee { padding: 72px 40px 64px; }
+    .coffee-grid .intro { font-size: 16px; }
+    footer { padding-top: 64px; }
+
     @media (max-width: 860px) {
-      .creds { grid-template-columns: 1fr; margin-top: 56px; }
-      .cred, .cred + .cred { padding: 20px 0; border-left: none; }
-      .cred + .cred { border-top: 1px solid rgba(255,255,255,0.10); }
+      .hero { padding-bottom: 52px; }
+      .hero-body { padding-top: 44px; }
+      .section { padding: 52px 24px; }
+      .why { grid-template-columns: 1fr; gap: 24px; }
+      .why-photo { max-width: 240px; }
+      .coffee { padding: 56px 24px 48px; }
+    }
+
+    @media (max-width: 560px) {
+      .section { padding: 44px 16px; }
+      .duo .card { padding: 26px 20px; }
+      .coffee { padding: 48px 16px 40px; }
     }
   </style>
 </head>
@@ -318,30 +344,8 @@
       <h1>You built the business. Let us build the sales engine.</h1>
       <p class="hero-sub">I step into your business alongside you to grow revenue: lead generation, sales and marketing. With or without the AI layer.</p>
       <a href="#coffee" class="btn btn-lg">Grab a virtual coffee &rarr;</a>
-
-      <div class="creds">
-        <div class="cred"><div class="cred-k">OrderMate</div><div class="cred-v">Co-founder. Acquired by ASX-listed MSL Solutions.</div></div>
-        <div class="cred"><div class="cred-k">HungryHungry</div><div class="cred-v">Co-founder. Thousands of venues across multiple countries.</div></div>
-        <div class="cred"><div class="cred-k">20+ years</div><div class="cred-v">Building founder-led businesses, now paired with practical AI.</div></div>
-      </div>
     </div>
   </header>
-
-  <!-- ── SOUND FAMILIAR? ── -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div class="label">Sound familiar?</div>
-        <h2 class="title">Growth has stalled, and selling keeps sliding down the list.</h2>
-      </div>
-      <div class="pains">
-        <div class="card pain"><p>Referrals and word of mouth got you here, but growth has flattened.</p></div>
-        <div class="card pain"><p>Selling is not your thing, or not what you enjoy, so it keeps sliding down the list.</p></div>
-        <div class="card pain"><p>You are spending on marketing without knowing what is actually working.</p></div>
-        <div class="card pain"><p>You know who you <em>like</em> working with, but it has never been written down or targeted.</p></div>
-      </div>
-    </div>
-  </section>
 
   <!-- ── HOW I WORK ── -->
   <section class="section section-light" id="how">
@@ -388,8 +392,24 @@
     </div>
   </section>
 
+  <!-- ── SOUND FAMILIAR? ── -->
+  <section class="section section-deep">
+    <div class="container">
+      <div class="section-head">
+        <div class="label">Sound familiar?</div>
+        <h2 class="title">Growth has stalled, and selling keeps sliding down the list.</h2>
+      </div>
+      <div class="pains">
+        <div class="card pain"><p>Referrals and word of mouth got you here, but growth has flattened.</p></div>
+        <div class="card pain"><p>Selling is not your thing, or not what you enjoy, so it keeps sliding down the list.</p></div>
+        <div class="card pain"><p>You are spending on marketing without knowing what is actually working.</p></div>
+        <div class="card pain"><p>You know who you <em>like</em> working with, but it has never been written down or targeted.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── WITH OR WITHOUT AI + FOR ADVISORS ── -->
-  <section class="section section-deep" id="advisors">
+  <section class="section" id="advisors">
     <div class="container duo">
       <div class="card">
         <div class="label">With or without AI</div>
