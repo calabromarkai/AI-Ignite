@@ -149,12 +149,6 @@
     .why-copy strong { color: var(--text); font-weight: 600; }
 
     /* With or without AI + advisors */
-    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .duo .card { padding: 44px 40px; }
-    .duo h2 { font-family: var(--head); font-size: clamp(26px, 2.6vw, 34px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
-    .duo p { color: var(--muted); font-size: 16.5px; line-height: 1.65; }
-    .duo .card-accent { border-color: rgba(226,97,31,0.35); background: linear-gradient(160deg, #2A1A12 0%, #252525 60%); }
-    .duo a.text-link { display: inline-block; margin-top: 20px; color: var(--text); font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
 
     /* ── FORM ── */
     .coffee { background: var(--bg-deep); padding: 110px 40px 96px; }
@@ -221,7 +215,7 @@
       .hero { padding: 16px 16px 64px; }
       .hero-body { padding: 64px 8px 0; }
       .section { padding: 80px 24px; }
-      .pains, .duo, .coffee-grid { grid-template-columns: 1fr; }
+      .pains, .coffee-grid { grid-template-columns: 1fr; }
       .coffee-grid { gap: 32px; }
       .why { grid-template-columns: 1fr; gap: 32px; }
       .why-photo { max-width: 320px; }
@@ -243,7 +237,6 @@
       .step-num { margin-bottom: 18px; }
       .pain { padding: 22px 20px; }
       .pain p { font-size: 16px; }
-      .duo .card { padding: 32px 24px; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
       .coffee { padding: 64px 16px 48px; }
       footer { padding: 64px 16px 28px; }
@@ -263,7 +256,7 @@
     .hero::after { display: none; }
     .hero h1 { font-size: clamp(38px, 4.6vw, 62px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.06; max-width: 860px; }
     .title { font-weight: 600; letter-spacing: -0.025em; }
-    .duo h2, .step h3 { font-weight: 600; }
+    .step h3 { font-weight: 600; }
 
 
     .pain { border-left: 3px solid var(--accent); padding: 26px 30px; }
@@ -278,7 +271,6 @@
     }
 
     .why-photo { filter: grayscale(0.15); }
-    .duo .card-accent { background: var(--card); border-color: var(--line); border-top: 3px solid var(--accent); }
 
     /* ── CONDENSED (smaller type, less white space) ── */
     .hero { padding-bottom: 72px; }
@@ -298,9 +290,6 @@
     .why-copy p + p { margin-top: 12px; }
     .pain { padding: 20px 24px; }
     .pain p { font-size: 15.5px; }
-    .duo .card { padding: 32px 32px; }
-    .duo h2 { font-size: clamp(22px, 2vw, 26px); margin-bottom: 12px; }
-    .duo p { font-size: 15.5px; }
     .coffee { padding: 72px 40px 64px; }
     .coffee-grid .intro { font-size: 16px; }
     footer { padding-top: 64px; }
@@ -316,8 +305,39 @@
 
     @media (max-width: 560px) {
       .section { padding: 44px 16px; }
-      .duo .card { padding: 26px 20px; }
       .coffee { padding: 48px 16px 40px; }
+    }
+    /* ── WITH OR WITHOUT AI (under the four steps) ── */
+    .ai-note {
+      margin-top: 16px; padding: 26px 30px;
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; align-items: center;
+      border-left: 3px solid var(--accent);
+    }
+    .ai-note .label { margin-bottom: 8px; }
+    .ai-note h3 { font-family: var(--head); font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+    .ai-note p { font-size: 15.5px; color: #5C5C5C; line-height: 1.6; }
+
+    /* ── FOR ADVISORS AND COACHES (own band, warm tint) ── */
+    .advisors {
+      padding: 56px 40px;
+      background: linear-gradient(110deg, #2B170D 0%, #1F1712 45%, #1B1B1B 100%);
+      border-top: 1px solid rgba(226,97,31,0.30);
+      border-bottom: 1px solid rgba(226,97,31,0.30);
+    }
+    .advisors-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; }
+    .advisors p { color: #BDBDBD; font-size: 16px; line-height: 1.6; max-width: 680px; margin-top: 12px; }
+    .btn-ghost { background: transparent; border-color: rgba(255,255,255,0.75); white-space: nowrap; }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: #fff; }
+
+    @media (max-width: 860px) {
+      .ai-note { grid-template-columns: 1fr; gap: 10px; }
+      .advisors { padding: 48px 24px; }
+      .advisors-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 560px) {
+      .ai-note { padding: 22px 20px; }
+      .advisors { padding: 44px 16px; }
+      .advisors .btn-ghost { width: 100%; }
     }
   </style>
 </head>
@@ -376,6 +396,13 @@
           <p>A weekly rhythm of focus, accountability and adjustment. You always know the next three things to do.</p>
         </div>
       </div>
+      <div class="card ai-note">
+        <div>
+          <div class="label">With or without AI</div>
+          <h3>AI is a tool, not the starting point.</h3>
+        </div>
+        <p>Some businesses need a sharper sales process first. Others are ready to put AI to work across lead gen and follow-up. We start where you are.</p>
+      </div>
     </div>
   </section>
 
@@ -408,20 +435,15 @@
     </div>
   </section>
 
-  <!-- ── WITH OR WITHOUT AI + FOR ADVISORS ── -->
-  <section class="section" id="advisors">
-    <div class="container duo">
-      <div class="card">
-        <div class="label">With or without AI</div>
-        <h2>AI is a tool, not the starting point.</h2>
-        <p>Some businesses need a sharper sales process first. Others are ready to put AI to work across lead gen and follow-up. We start where you are.</p>
-      </div>
-      <div class="card card-accent">
+  <!-- ── FOR ADVISORS AND COACHES (a message for a different reader, so it gets its own band) ── -->
+  <section class="advisors" id="advisors">
+    <div class="container advisors-grid">
+      <div>
         <div class="label">For advisors and coaches</div>
-        <h2>You stay the trusted advisor.</h2>
+        <h2 class="title">You stay the trusted advisor.</h2>
         <p>If you work with business owners who need to grow revenue, I can step in alongside you and your client. You stay the trusted advisor; I help build and run the engine.</p>
-        <a href="#coffee" class="text-link">Introduce a client &rarr;</a>
       </div>
+      <a href="#coffee" class="btn btn-ghost">Introduce a client &rarr;</a>
     </div>
   </section>
 
