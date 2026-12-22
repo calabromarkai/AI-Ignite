@@ -217,6 +217,8 @@
     .nav-links a:hover, .nav-links a.active { border-color: rgba(255,255,255,0.35); }
 
     .nav-links a, .nav .btn { white-space: nowrap; }
+    .nav > a:first-child { flex-shrink: 0; }   /* never squash the logo */
+    @media (min-width: 1101px) and (max-width: 1160px) { .nav-links a { padding-left: 10px; padding-right: 10px; } }
 
     .hero-body {
       position: relative;
