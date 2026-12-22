@@ -484,7 +484,7 @@
 
     .steps {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
     }
 
@@ -903,7 +903,6 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 1100px) {
       .nav-links { display: none; }
-      .steps { grid-template-columns: repeat(2, 1fr); }
       .value-grid { grid-template-columns: 1fr 1fr; }
       .founder { grid-column: 1 / -1; grid-row: auto; min-height: 560px; }
       .video-card { position: relative; right: auto; bottom: auto; margin-top: 48px; }
@@ -917,6 +916,7 @@
       .hero-body { padding: 72px 8px 0; }
       .hero-photo { width: 100%; right: 0; opacity: 0.85; background-position: 70% 100%; background-size: auto 95%; }
       .process-head, .who-grid, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+      .steps { grid-template-columns: 1fr; }
       .process-head p { justify-self: start; }
       .facts { grid-template-columns: 1fr; }
       .case-card { min-height: 560px; }
@@ -1103,13 +1103,6 @@
           <p>Un'intera giornata nella tua sede, con te e fino a tre persone del tuo team. Niente teoria, niente slide: sono al tuo fianco tutto il giorno, sul tuo lavoro reale, finché tutti sono in grado di proseguire da soli. Include un periodo di supporto successivo per telefono o messaggio.</p>
           <div class="price">Su misura per la tua attività</div>
         </div>
-        <div class="card step">
-          <div class="step-num">04</div>
-          <h3>Day Two: costruire e implementare</h3>
-          <div class="art"><svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="80" rx="58" ry="22"/><ellipse cx="66" cy="80" rx="22" ry="58"/><ellipse cx="85" cy="80" rx="22" ry="58"/><ellipse cx="104" cy="80" rx="22" ry="58"/></svg></div>
-          <p>Del tutto facoltativo. Una cosa concreta, definita alla fine del Day One e costruita in un solo giorno: nessuna sorpresa, nessun lavoro che si allarga. La maggior parte delle persone inizia semplicemente con il Day One.</p>
-          <div class="price">Prezzo su richiesta</div>
-        </div>
       </div>
     </div>
   </section>
@@ -1246,12 +1239,12 @@
 
         <div class="faq-item">
           <button class="faq-question">Cosa succede esattamente nel Day One? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Un'intera giornata nella tua sede, con le mani sul volante dal momento in cui ci sediamo. Niente teoria, niente slide. Sono accanto a te e al tuo team tutto il giorno: non faccio presentazioni, sto seduto al vostro fianco e mi assicuro che ogni persona capisca davvero e possa continuare a usare l'AI da sola appena me ne vado. Ci sei tu e fino a tre persone del tuo team, idealmente quelle più vicine al problema che vogliamo risolvere, senza bisogno di competenze tecniche. Iniziamo con una conversazione per capire bene la tua attività, poi passiamo la giornata a metterti in moto usando sempre il tuo lavoro reale, e chiudiamo individuando la cosa più utile che potremmo costruire nel Day Two.</div>
+          <div class="faq-answer">Un'intera giornata nella tua sede, con le mani sul volante dal momento in cui ci sediamo. Niente teoria, niente slide. Sono accanto a te e al tuo team tutto il giorno: non faccio presentazioni, sto seduto al vostro fianco e mi assicuro che ogni persona capisca davvero e possa continuare a usare l'AI da sola appena me ne vado. Ci sei tu e fino a tre persone del tuo team, idealmente quelle più vicine al problema che vogliamo risolvere, senza bisogno di competenze tecniche. Iniziamo con una conversazione per capire bene la tua attività, poi passiamo la giornata a metterti in moto usando sempre il tuo lavoro reale, e chiudiamo con un quadro chiaro di dove l'AI può aiutarti di più e di cosa fare dopo.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">Con cosa ce ne andiamo? E il Day Two? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Alla fine del Day One il tuo team è operativo con l'AI e sa usarla ogni giorno, hai un quadro chiaro di dove fa la differenza più grande e hai un processo pratico su cui continuare a costruire. Il Day Two è del tutto facoltativo e definito interamente su ciò che è emerso dal Day One: di solito si costruisce una cosa reale e utile, con un perimetro chiaro concordato in anticipo. In ogni caso, ogni giornata include un periodo di supporto successivo in cui sono disponibile per telefono o messaggio. L'obiettivo è che tu diventi autonomo, non dipendente.</div>
+          <button class="faq-question">Con cosa ce ne andiamo? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Alla fine del Day One il tuo team è operativo con l'AI e sa usarla ogni giorno, hai un quadro chiaro di dove fa la differenza più grande e hai un processo pratico su cui continuare a costruire. Il Day One include un periodo di supporto successivo in cui sono disponibile per telefono o messaggio. L'obiettivo è che tu diventi autonomo, non dipendente.</div>
         </div>
 
         <div class="faq-item">
@@ -1261,7 +1254,7 @@
 
         <div class="faq-item">
           <button class="faq-question">Come funzionano i prezzi? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Non esiste un prezzo unico, perché non esistono due aziende uguali. La valutazione del tuo punto di partenza con l'AI è sempre gratuita. Da lì, l'investimento per il Day One è su misura per la tua attività (dimensioni, team e ciò che vuoi ottenere dalla giornata) e troviamo insieme la soluzione giusta in una breve chiamata, così sai esattamente cosa ottieni prima di impegnarti. Il Day Two, se scegli di andare oltre, ha un prezzo su richiesta, una volta chiarito cosa costruiremo.</div>
+          <div class="faq-answer">Non esiste un prezzo unico, perché non esistono due aziende uguali. La valutazione del tuo punto di partenza con l'AI è sempre gratuita. Da lì, l'investimento per il Day One è su misura per la tua attività (dimensioni, team e ciò che vuoi ottenere dalla giornata) e troviamo insieme la soluzione giusta in una breve chiamata, così sai esattamente cosa ottieni prima di impegnarti.</div>
         </div>
 
       </div>
@@ -1333,7 +1326,6 @@
             <li><a href="/start-here">Inizia qui</a></li>
             <li><a href="https://ai-ignite-assessment.vercel.app">Valutazione AI gratuita (in inglese)</a></li>
             <li><a href="#how">Day One</a></li>
-            <li><a href="#how">Day Two</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>

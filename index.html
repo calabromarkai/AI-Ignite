@@ -493,55 +493,69 @@
 
     .process-head p { color: var(--muted); font-size: 16px; max-width: 460px; justify-self: end; }
 
-    .steps {
+    /* Two columns; subgrid keeps the numbered steps level across both */
+    .ways {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
 
+    .way {
+      grid-row: span 6;
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      padding: 34px 32px 32px;
+    }
+
+    .way-head { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 28px; }
+
+    .way-head svg { width: 96px; height: 90px; flex-shrink: 0; }
+
+    .way h3 {
+      font-family: var(--head);
+      font-size: clamp(26px, 2.4vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .way-head p { font-size: 16px; line-height: 1.6; text-wrap: balance; }
+
     .step {
-      padding: 26px 24px 28px;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
     }
 
     .step-num {
       display: flex;
       align-items: center;
       gap: 10px;
+      height: 24px;
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 14px;
     }
 
     .step-num::before { content: ''; width: 7px; height: 7px; background: #6A6A6A; }
 
-    .step h3 {
+    .step h4 {
       font-family: var(--head);
-      font-size: 24px;
+      font-size: 19px;
       font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-
-    .step .art { height: 190px; display: flex; align-items: center; justify-content: center; margin: 16px 0; }
-
-    .step .art svg { width: 170px; height: 160px; }
-
-    .step p { font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
-
-    .step .step-note { font-size: 13px; line-height: 1.6; color: #8F8F8F; }
-
-    .step .price {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 14.5px;
+      letter-spacing: -0.02em;
+      line-height: 24px;
       color: var(--text);
-      font-weight: 500;
+      margin-bottom: 6px;
     }
 
-    .step .price.free { color: var(--accent); }
+    .step p { font-size: 15px; line-height: 1.65; }
+
+    .way .btn { justify-self: start; align-self: end; margin-top: 12px; }
+
+    .ways-note { font-size: 14px; line-height: 1.6; color: var(--muted); text-align: center; margin-top: 28px; }
 
     /* ── TESTIMONIALS (DAY ONE DIARIES) ── */
     .testimonials {
@@ -918,7 +932,6 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 1100px) {
       .nav-links { display: none; }
-      .steps { grid-template-columns: repeat(2, 1fr); }
       .value-grid { grid-template-columns: 1fr 1fr; }
       .founder { grid-column: 1 / -1; grid-row: auto; min-height: 560px; }
       .video-card { position: relative; right: auto; bottom: auto; margin-top: 48px; }
@@ -932,6 +945,8 @@
       .hero-body { padding: 72px 8px 0; }
       .hero-photo { width: 100%; right: 0; opacity: 0.85; background-position: 70% 100%; background-size: auto 95%; }
       .process-head, .who-grid, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
+      .ways { grid-template-columns: 1fr; }
+      .way { grid-row: auto; grid-template-rows: none; }
       .process-head p { justify-self: start; }
       .facts { grid-template-columns: 1fr; }
       .case-card { min-height: 560px; }
@@ -953,7 +968,10 @@
       .nav .btn { padding: 10px 14px; font-size: 14px; }
       .hero-actions .btn { width: 100%; }
       .video-card { width: 100%; }
-      .value-grid, .steps { grid-template-columns: 1fr; }
+      .value-grid { grid-template-columns: 1fr; }
+      .way { padding: 26px 22px; }
+      .way-head svg { display: none; }
+      .way .btn { justify-self: stretch; }
       .value-card { min-height: 0; }
       .value-card h3 { margin-top: 40px; }
       .t-card { flex-basis: 86vw; min-height: 440px; }
@@ -1101,41 +1119,89 @@
       <div class="process-head">
         <div>
           <div class="label">How It Works</div>
-          <h2 class="title">From Standing Start to<br />Something Real, in <em class="serif">One Day</em></h2>
+          <h2 class="title">Two ways to<br />work <em class="serif">with me</em></h2>
         </div>
-        <p>Every AI Ignite engagement follows a clear progression — starting with where you actually are, not where we assume you to be.</p>
+        <p>Start where you are: new to AI, or ready to grow your sales.</p>
       </div>
-      <div class="steps">
-        <div class="card step">
-          <div class="step-num">01</div>
-          <h3>Your AI Starting Point</h3>
-          <div class="art"><svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="50" rx="62" ry="20"/><ellipse cx="85" cy="80" rx="62" ry="20"/><ellipse cx="85" cy="110" rx="62" ry="20"/></svg></div>
-          <p>A free, ~4-minute assessment. See your results instantly — an honest read on where you're at and a Day One mapped to exactly where you are — plus two free AI guides. I read every answer personally and follow up directly.</p>
-          <div class="price free">Free</div>
+      <div class="ways">
+        <div class="card way">
+          <div class="way-head">
+            <div>
+              <h3>Get started with AI: Day&nbsp;One</h3>
+              <p>From standing start to something real, in one day.</p>
+            </div>
+            <svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="64" rx="60" ry="22"/><ellipse cx="85" cy="96" rx="60" ry="22"/><ellipse cx="85" cy="80" rx="24" ry="62"/></svg>
+          </div>
+          <div class="step">
+            <div class="step-num">01</div>
+            <div>
+              <h4>Your AI Starting Point</h4>
+              <p>A free, 4-minute assessment. See your results instantly, plus 2 free guides.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div>
+              <h4>A quick call to prepare</h4>
+              <p>A short form, then a 30-minute call on your goals.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div>
+              <h4>Day One at your premises</h4>
+              <p>You and up to three of your team. No theory, no slide decks. Something working by the end of the day.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div>
+              <h4>Follow-up window</h4>
+              <p>Questions answered while you put it to work.</p>
+            </div>
+          </div>
+          <a href="https://ai-ignite-assessment.vercel.app" class="btn">Take the Free AI Assessment</a>
         </div>
-        <div class="card step">
-          <div class="step-num">02</div>
-          <h3>A Quick Call to Prepare</h3>
-          <div class="art"><svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="80" rx="62" ry="24"/><ellipse cx="85" cy="80" rx="62" ry="24" transform="rotate(60 85 80)"/><ellipse cx="85" cy="80" rx="62" ry="24" transform="rotate(-60 85 80)"/></svg></div>
-          <p>A short form — your date, who'll be in the room, and simple setup steps — then a 30-minute 1:1 call on your goals, so Day One runs smoothly from the very first minute.</p>
-          <div class="price">No lengthy onboarding</div>
-        </div>
-        <div class="card step">
-          <div class="step-num">03</div>
-          <h3>Day One — Get Started</h3>
-          <div class="art"><svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="64" rx="60" ry="22"/><ellipse cx="85" cy="96" rx="60" ry="22"/><ellipse cx="85" cy="80" rx="24" ry="62"/></svg></div>
-          <p>A full day at your premises with you and up to three of your team. No theory, no slide decks — I'm beside you all day, using your own work, until everyone can keep going on their own. Includes a follow-up window by phone or message.</p>
-          <div class="price">Tailored to your business</div>
-        </div>
-        <div class="card step">
-          <div class="step-num">04</div>
-          <h3>Day Two: Your first AI sales win</h3>
-          <div class="art"><svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="80" rx="58" ry="22"/><ellipse cx="66" cy="80" rx="22" ry="58"/><ellipse cx="85" cy="80" rx="22" ry="58"/><ellipse cx="104" cy="80" rx="22" ry="58"/></svg></div>
-          <p>One day, hands on, building an AI tool that helps you win more work, such as faster lead follow-up, quoting or proposals. It is the natural first step into Growth Partner.</p>
-          <p class="step-note">Need something built for operations instead? We deliver that through our build partner.</p>
-          <div class="price">Price on request</div>
+        <div class="card way">
+          <div class="way-head">
+            <div>
+              <h3>Grow your sales: Growth&nbsp;Partner</h3>
+              <p>Your lead and sales engine, built by an operator, sped up with AI.</p>
+            </div>
+            <svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="80" rx="58" ry="22"/><ellipse cx="66" cy="80" rx="22" ry="58"/><ellipse cx="85" cy="80" rx="22" ry="58"/><ellipse cx="104" cy="80" rx="22" ry="58"/></svg>
+          </div>
+          <div class="step">
+            <div class="step-num">01</div>
+            <div>
+              <h4>A virtual coffee</h4>
+              <p>20 minutes to see if it is a fit.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div>
+              <h4>Get clear</h4>
+              <p>Your ideal customer, and where your lead and sales engine is weak.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div>
+              <h4>A one-page growth plan</h4>
+              <p>The biggest gap, plus sales. One number to move.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div>
+              <h4>Build it, and I stay in it with you</h4>
+              <p>A weekly rhythm of focus and accountability, with AI where it saves time.</p>
+            </div>
+          </div>
+          <a href="/growth#coffee" class="btn">Grab a virtual coffee</a>
         </div>
       </div>
+      <p class="ways-note">Need something built for operations? I deliver that through my build partner.</p>
     </div>
   </section>
 
@@ -1256,7 +1322,7 @@
 
         <div class="faq-item">
           <button class="faq-question">What is "Your AI Starting Point"? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">A free, ~4-minute assessment — the first step in every AI Ignite engagement. You'll see your results instantly: where you're at, whether AI can genuinely help your business right now, and a recommended Day One mapped to exactly where you are — plus two free AI guides emailed straight to you. I read every answer personally and follow up directly. If I don't think I can add real value, I'll say so. No jargon, no generic advice, no pitch.</div>
+          <div class="faq-answer">A free, ~4-minute assessment — the first step of every Day One. You'll see your results instantly: where you're at, whether AI can genuinely help your business right now, and a recommended Day One mapped to exactly where you are — plus two free AI guides emailed straight to you. I read every answer personally and follow up directly. If I don't think I can add real value, I'll say so. No jargon, no generic advice, no pitch.</div>
         </div>
 
         <div class="faq-item">
@@ -1271,17 +1337,17 @@
 
         <div class="faq-item">
           <button class="faq-question">What exactly happens on Day One? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">A full day at your premises — hands on the wheel from the moment we sit down. No theory, no slide decks. I'm right beside you and your team the whole day — not presenting at you, but sitting next to you, making sure every person genuinely understands this and can keep using AI on their own the moment I leave. It's you and up to three of your team — ideally the ones closest to the problem we're solving, and no technical knowledge required. We start with a discovery conversation to understand your business properly, then spend the day getting you properly started using your own work throughout, and finish by choosing the best place for AI to help in your business and, if it is the right fit, a sales win to build on Day Two.</div>
+          <div class="faq-answer">A full day at your premises — hands on the wheel from the moment we sit down. No theory, no slide decks. I'm right beside you and your team the whole day — not presenting at you, but sitting next to you, making sure every person genuinely understands this and can keep using AI on their own the moment I leave. It's you and up to three of your team — ideally the ones closest to the problem we're solving, and no technical knowledge required. We start with a discovery conversation to understand your business properly, then spend the day getting you properly started using your own work throughout, and end with a clear picture of where AI helps most, and what to do next.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">What do we walk away with — and what about Day Two? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">By the end of Day One: your team is up and running with AI and knows how to use it day-to-day, you have a clear picture of where it makes the biggest difference, and you have a practical process you can keep building on. Day Two is optional: one day, hands on, building an AI tool that helps you win more work, such as faster lead follow-up, quoting or proposals, with a clear scope agreed up front. It is also the natural first step into Growth Partner, if you want ongoing help with leads, sales and marketing. Either way, every day includes a follow-up window where I'm available by phone or message. The goal is that you leave self-sufficient, not dependent.</div>
+          <button class="faq-question">What do we walk away with? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">By the end of Day One: your team is up and running with AI and knows how to use it day-to-day, you have a clear picture of where it makes the biggest difference, and you have a practical process you can keep building on. Day One includes a follow-up window where I'm available by phone or message. The goal is that you leave self-sufficient, not dependent.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">What comes after Day One and Day Two? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">For owners who want to keep going, <a href="/growth">Growth Partner</a> is a weekly engagement where I work alongside you to build your lead and sales engine, with AI built in. It is optional.</div>
+          <button class="faq-question">What if we want more after Day One? <span class="faq-icon">+</span></button>
+          <div class="faq-answer"><a href="/growth">Growth Partner</a> is a weekly engagement where I work alongside you to build your lead and sales engine, with AI built in. It is optional, and you can also start with Growth Partner directly. If you need something built for operations, I deliver that through my build partner.</div>
         </div>
 
         <div class="faq-item">
@@ -1291,7 +1357,7 @@
 
         <div class="faq-item">
           <button class="faq-question">How does pricing work? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">There's no one-size-fits-all price, because no two businesses are the same. Your AI Starting Point assessment is always free. From there, what you invest in Day One is tailored to your business — its size, your team, and what you want to get out of the day — and we work out the right fit together on a quick call, so you know exactly what you're getting before anything is locked in. Day Two, if you choose to go further, is priced on request once we know what we're building.</div>
+          <div class="faq-answer">There's no one-size-fits-all price, because no two businesses are the same. Your AI Starting Point assessment is always free. From there, what you invest in Day One is tailored to your business — its size, your team, and what you want to get out of the day — and we work out the right fit together on a quick call, so you know exactly what you're getting before anything is locked in. Growth Partner is agreed after our virtual coffee, once we know what you need.</div>
         </div>
 
       </div>
@@ -1318,13 +1384,13 @@
     <div class="container contact-grid">
       <div>
         <div class="label">Prefer to Talk First?</div>
-        <h2 class="title" style="font-size: clamp(30px, 3.4vw, 44px);">Send Mark a Message<br />to Book a Call</h2>
-        <p class="muted">Tell him a bit about your business and he'll get back to you directly — no auto-booking, no pitch. Or email <a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a>.</p>
+        <h2 class="title" style="font-size: clamp(30px, 3.4vw, 44px);">Send me a message<br />to book a call</h2>
+        <p class="muted">Tell me a bit about your business and I will get back to you directly — no auto-booking, no pitch. Or email <a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a>.</p>
       </div>
       <div>
         <div class="form-success" id="form-success">
           <p style="font-size:18px; color: var(--text); margin-bottom: 6px;">Message sent — thank you.</p>
-          <p>Mark will be in touch shortly.</p>
+          <p>I will be in touch shortly.</p>
         </div>
         <form class="contact-form" id="contact-form" action="https://formspree.io/f/xgobvnqe" method="POST">
           <div class="form-row">
