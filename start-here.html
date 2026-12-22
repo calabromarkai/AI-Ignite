@@ -943,7 +943,6 @@
   <script>
     (function () {
       const STAGES = window.START_HERE_STAGES || [];
-      const STORE_KEY = 'aiIgniteStartHere';
       const CHATGPT_NOTE = 'Shown in ChatGPT, but Claude, Copilot, Gemini and Grok all work the same way. Same idea, different buttons.';
 
       const QUESTIONS = [
@@ -968,29 +967,6 @@
 
       function esc(s) {
         return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-      }
-
-      function load() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-          if (saved && typeof saved === 'object') {
-            QUESTIONS.forEach(q => {
-              const v = saved[q.key];
-              const valid = x => q.options.some(o => o[0] === x);
-              if (q.multi) {
-                // older visits saved a single tool as a string
-                const picks = (Array.isArray(v) ? v : (typeof v === 'string' ? [v] : [])).filter(valid);
-                if (picks.length) answers[q.key] = picks;
-              } else if (valid(v)) {
-                answers[q.key] = v;
-              }
-            });
-          }
-        } catch (e) { /* no storage available: start fresh */ }
-      }
-
-      function save() {
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) { /* ignore */ }
       }
 
       // smooth scroll to a stage, with an instant jump if smooth scrolling is off or doesn't move the page
@@ -1061,10 +1037,9 @@
 
       function pick(key, value) {
         answers[key] = value;
-        save();
         active = firstUnanswered();
         renderQuiz();
-        if (active === null) place(true);
+        if (active === null) place();
       }
 
       /* ── placement ── */
@@ -1090,22 +1065,15 @@
         return 'You\'re at <strong>' + esc(shown) + '</strong>';
       }
 
-      function place(animate) {
+      function place() {
         placed = stageFor(answers);
         const comingUp = answers.ready === 'yes' && answers.freq !== 'daily';
         renderStages(placed, preferredTool(answers), comingUp);
         const target = document.getElementById(STAGES[placed].id);
-        if (animate) {
-          result.innerHTML = '<span class="spark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
-            '<span>' + youreAt(STAGES[placed].name) + '</span>';
-          result.classList.add('show');
-          setTimeout(() => goTo(target), 1100);
-        } else {
-          // return visit: jump straight there, and again once fonts and images have settled the layout
-          const jump = () => target.scrollIntoView({ behavior: 'instant', block: 'start' });
-          jump();
-          if (document.readyState !== 'complete') window.addEventListener('load', jump, { once: true });
-        }
+        result.innerHTML = '<span class="spark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
+          '<span>' + youreAt(STAGES[placed].name) + '</span>';
+        result.classList.add('show');
+        setTimeout(() => goTo(target), 1100);
       }
 
       function showEverything() {
@@ -1275,13 +1243,12 @@
         const btn = e.target.closest('.v-play');
         if (btn) playVideo(btn.parentElement);
       });
-      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // we choose where a return visit lands
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // a reload starts back at the questions
       document.getElementById('quiz-skip').addEventListener('click', showEverything);
       renderFeature();
-      load();
-      active = firstUnanswered();
+      // answers are never saved, so every visit or reload starts fresh; clear any saved by earlier versions
+      try { localStorage.removeItem('aiIgniteStartHere'); } catch (e) { /* no storage available */ }
       renderQuiz();
-      if (active === null) place(false);   // return visit: land straight on their level
     })();
   </script>
 </body>
