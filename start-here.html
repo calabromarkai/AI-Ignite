@@ -281,9 +281,9 @@
     .q.is-current .q-num { border-color: var(--accent); color: #fff; background: var(--accent-btn); }
     .q.is-current .q-options { display: flex; }
 
-    /* upcoming: faded and smaller */
-    .q.is-upcoming { opacity: 0.38; }
-    .q.is-upcoming .q-text { font-size: 17px; }
+    /* upcoming: smaller and quieter, but the orange circle shows there are more to answer */
+    .q.is-upcoming .q-num { border-color: var(--accent); color: #fff; }
+    .q.is-upcoming .q-text { font-size: 17px; color: rgba(255,255,255,0.62); }
 
     /* answered: shrunk, shows the answer with a tick, tap to change */
     .q.is-answered { padding: 13px 0; }
