@@ -338,6 +338,13 @@
 
     .video-card p { font-size: 15px; line-height: 1.45; padding: 12px 2px 4px; }
 
+    /* Side by side on desktop: the text starts near the top and always stops short of the Day One card */
+    @media (min-width: 1101px) {
+      .hero { min-height: 760px; }
+      .hero-body { align-items: flex-start; padding-top: 104px; }
+      .hero-body > div:first-child { max-width: calc(100% - 404px); }   /* card 340 + its 40 inset + 24 gap */
+    }
+
     /* ── STATEMENT + BENTO ── */
     .statement {
       font-family: var(--head);
