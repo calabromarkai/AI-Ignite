@@ -175,7 +175,7 @@
     .form-group option { color: var(--text); background: #161616; }
     .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
     .form-group textarea { resize: vertical; min-height: 110px; }
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .hp { display: none; }
     .form-submit { width: 100%; margin-top: 6px; }
     .form-submit[disabled] { opacity: 0.6; cursor: wait; }
     .form-error { display: none; margin-top: 12px; font-size: 14.5px; color: #F08A4B; }
@@ -456,10 +456,7 @@
         <p class="intro">Tell me a little about your business and I will be in touch to set up a 20-minute virtual coffee. Or email <a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a>.</p>
       </div>
       <div>
-        <div class="card form-success" id="form-success" role="status">
-          <p>Thanks — I will be in touch within two business days to find a time.</p>
-          <div class="sign">— Mark</div>
-        </div>
+        <div class="card form-success" id="form-success" role="status"></div>
         <form id="growth-form" novalidate>
           <div class="form-row">
             <div class="form-group">
@@ -535,8 +532,7 @@
             <textarea id="g-notes" name="notes" required></textarea>
           </div>
           <!-- spam trap: real people never see or fill this -->
-          <div class="hp" aria-hidden="true">
-            <label for="g-company2">Leave this empty</label>
+          <div class="hp" aria-hidden="true" hidden>
             <input type="text" id="g-company2" name="company2" tabindex="-1" autocomplete="off" />
           </div>
           <button type="submit" class="btn btn-lg form-submit" id="g-submit">Book my virtual coffee</button>
@@ -559,8 +555,8 @@
           <ul>
             <li><a href="/start-here">Start Here</a></li>
             <li><a href="https://ai-ignite-assessment.vercel.app">Free AI Assessment</a></li>
-            <li><a href="/#how">Day One</a></li>
-            <li><a href="/#how">Day Two</a></li>
+            <li><a href="/#how">How It Works</a></li>
+            <li><a href="/growth">Growth Partner</a></li>
             <li><a href="/#faq">FAQ</a></li>
           </ul>
         </div>
@@ -623,6 +619,7 @@
           });
           if (!res.ok) throw new Error('Bad response');
           form.style.display = 'none';
+          success.innerHTML = '<p>Thanks — I will be in touch within two business days to find a time.</p><div class="sign">— Mark</div>';
           success.style.display = 'block';
           success.scrollIntoView({ block: 'center' });
         } catch (err) {
