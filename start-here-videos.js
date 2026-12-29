@@ -135,3 +135,22 @@ window.START_HERE_FEATURE = {
   note: "Explains each of the AI models in simple speak. Worth six minutes for anyone asking which one is the best.",
   tools: ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'DeepSeek', 'Perplexity', 'OpenClaw', 'Llama']
 };
+
+/*
+  The AI Security section, shown under the "which AI is best?" card.
+  To add a video, copy the { ... } block into the "videos" list and fill it in.
+  They show in the order they are listed here.
+*/
+window.START_HERE_SECURITY = {
+  title: 'AI Security',
+  intro: 'What every owner should know about keeping their business safe.',
+  videos: [
+    {
+      youtube: 'qzQT1K8Z0yM',
+      title: 'Someone built Claude Code, but for hacking',
+      by: 'Better Stack',
+      length: '6 min',
+      note: "Shows an AI tool that can plan a hacking attempt and run it by itself. A bit technical in places, but it makes clear why security matters for every business."
+    }
+  ]
+};

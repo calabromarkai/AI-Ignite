@@ -623,6 +623,21 @@
 
     .f-tags { grid-area: tags; align-self: start; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 
+    /* ── AI SECURITY (its own section, same small cards) ── */
+    .security { padding: 26px 40px 56px; }
+
+    .security-head { margin-bottom: 20px; }
+
+    .security-head h2 { font-family: var(--head); font-size: clamp(26px, 2.4vw, 32px); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
+
+    .security-head p { font-size: 16px; color: var(--muted); margin-top: 6px; }
+
+    .security-list { display: grid; gap: 16px; }
+
+    .security .feature-card { grid-template-areas: "thumb text" "thumb note"; }
+
+    .security .f-note { grid-area: note; align-self: start; }
+
     /* video pop-up */
     .lightbox {
       width: min(960px, 92vw);
@@ -799,6 +814,7 @@
       .hero-body { padding: 48px 8px 0; }
       .stage-bar { padding: 0 16px; }
       .feature { padding: 24px 16px; }
+      .security { padding: 20px 16px 44px; }
       .stage { padding: 72px 24px; }
       .videos { grid-template-columns: 1fr; }
       .footer-top { grid-template-columns: 1fr 1fr; }
@@ -824,6 +840,8 @@
       .feature-card { grid-template-columns: 128px 1fr; grid-template-areas: "thumb text" "tags tags"; column-gap: 14px; padding: 12px; }
       .f-text { align-self: center; }
       .f-note { display: none; }
+      .security .feature-card { grid-template-areas: "thumb text" "note note"; }
+      .security .f-note { display: block; margin-top: 12px; }
       .stage-head { grid-template-columns: 1fr; margin-bottom: 32px; }
       .stage-num { grid-row: auto; font-size: 40px; }
       .v-body { padding: 20px 18px 20px; }
@@ -870,6 +888,14 @@
   <!-- ── WHICH AI IS BEST? (from start-here-videos.js) ── -->
   <section class="feature" id="feature" hidden>
     <div class="container"><div class="feature-card" id="feature-card"></div></div>
+  </section>
+
+  <!-- ── AI SECURITY (from start-here-videos.js) ── -->
+  <section class="security" id="ai-security" hidden>
+    <div class="container">
+      <div class="security-head" id="security-head"></div>
+      <div class="security-list" id="security-list"></div>
+    </div>
   </section>
 
   <dialog class="lightbox" id="lightbox" aria-label="Video">
@@ -1139,6 +1165,30 @@
         document.querySelector('#feature-card .v-play').addEventListener('click', () => openLightbox(f));
       }
 
+      // the AI Security section: a heading, then one small card per video
+      function renderSecurity() {
+        const s = window.START_HERE_SECURITY;
+        if (!s || !s.videos.length) return;
+        document.getElementById('security-head').innerHTML = '<h2>' + esc(s.title) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '');
+        const list = document.getElementById('security-list');
+        list.innerHTML = s.videos.map(v =>
+          '<article class="feature-card">' +
+            '<div class="f-thumb">' +
+              '<button type="button" class="v-play" aria-label="Play: ' + esc(v.title) + '">' +
+                '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.youtube) + '/hqdefault.jpg" alt="" loading="lazy" />' +
+                '<span class="v-play-icon"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.8 8z" fill="#fff"/></svg></span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="f-text">' +
+              '<h3>' + esc(v.title) + '</h3>' +
+              '<p class="f-by">' + [v.by, v.length].filter(Boolean).map(esc).join(' · ') + '</p>' +
+            '</div>' +
+            (v.note ? '<div class="f-note"><p>' + esc(v.note) + '</p>' + SIGN + '</div>' : '') +
+          '</article>').join('');
+        list.querySelectorAll('.v-play').forEach((b, i) => b.addEventListener('click', () => openLightbox(s.videos[i])));
+        document.getElementById('ai-security').hidden = false;
+      }
+
       const lightbox = document.getElementById('lightbox');
       const lbFrame = document.getElementById('lb-frame');
       function openLightbox(v) {
@@ -1247,6 +1297,7 @@
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // a reload starts back at the questions
       document.getElementById('quiz-skip').addEventListener('click', showEverything);
       renderFeature();
+      renderSecurity();
       // answers are never saved, so every visit or reload starts fresh; clear any saved by earlier versions
       try { localStorage.removeItem('aiIgniteStartHere'); } catch (e) { /* no storage available */ }
       renderQuiz();
