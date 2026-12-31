@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Growth Partner: lead generation, vendite e marketing per imprenditori | AI Ignite</title>
   <meta name="robots" content="noindex" />
-  <meta name="description" content="Hai costruito l'azienda. Ora costruiamo il motore delle vendite. Mark Calabro entra nella tua attività al tuo fianco per far crescere il fatturato con lead generation, vendite e marketing, con o senza l'AI." />
+  <meta name="description" content="Hai costruito l'azienda. Ora costruiamo il motore delle vendite. Mark Calabro entra nella tua attività al tuo fianco per far crescere il fatturato con lead generation, vendite e marketing, con l'AI integrata." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
@@ -176,7 +176,7 @@
     .form-group option { color: var(--text); background: #161616; }
     .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--accent); }
     .form-group textarea { resize: vertical; min-height: 110px; }
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .hp { display: none; }
     .form-submit { width: 100%; margin-top: 6px; }
     .form-submit[disabled] { opacity: 0.6; cursor: wait; }
     .form-error { display: none; margin-top: 12px; font-size: 14.5px; color: #F08A4B; }
@@ -290,6 +290,9 @@
     .pain p { font-size: 15.5px; }
     .coffee { padding: 72px 40px 64px; }
     .coffee-grid .intro { font-size: 16px; }
+    .day-one-line { font-size: 15px; margin-bottom: 40px; }
+    .day-one-line a { color: var(--muted); text-underline-offset: 4px; }
+    .day-one-line a:hover { color: #fff; }
     footer { padding-top: 64px; }
 
     @media (max-width: 860px) {
@@ -337,6 +340,10 @@
       .advisors { padding: 44px 16px; }
       .advisors .btn-ghost { width: 100%; }
     }
+
+    /* Italian labels are longer, so the menu sits a little tighter */
+    @media (min-width: 1101px) and (max-width: 1260px) { .nav-links a { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
+    @media (max-width: 350px) { .nav .btn { padding: 9px 11px; font-size: 13px; } }
   </style>
 </head>
 <body>
@@ -347,7 +354,7 @@
       <a href="/it/"><img src="/AI-Ignite-EmberBurst-lockup-transparent.png" alt="AI Ignite" class="nav-logo" /></a>
       <ul class="nav-links">
         <li><a href="/it/">Home</a></li>
-        <li><a href="/start-here">Inizia qui</a></li>
+        <li><a href="/it/start-here">Inizia qui</a></li>
         <li><a href="/it/#how">Come funziona</a></li>
         <li><a href="/it/#diaries">Diari del Day One</a></li>
         <li><a href="/it/#why">Chi sono</a></li>
@@ -359,7 +366,7 @@
     <div class="hero-body container">
       <div class="label">Growth Partner</div>
       <h1>Hai costruito l'azienda. Ora costruiamo il motore delle vendite.</h1>
-      <p class="hero-sub">Entro nella tua attività al tuo fianco per far crescere il fatturato: lead generation, vendite e marketing. Con o senza l'AI.</p>
+      <p class="hero-sub">Crescita guidata dall'AI: il tuo motore di contatti e vendite, costruito da chi l'ha già fatto, accelerato dall'AI.</p>
       <a href="#coffee" class="btn btn-lg">Prendiamo un caffè virtuale &rarr;</a>
     </div>
   </header>
@@ -395,8 +402,8 @@
       </div>
       <div class="card ai-note">
         <div>
-          <div class="label">Con o senza AI</div>
-          <h3>L'AI è uno strumento, non il punto di partenza.</h3>
+          <div class="label">Dove entra l'AI</div>
+          <h3>L'AI fa girare il motore più veloce.</h3>
         </div>
         <p>Alcune aziende hanno prima bisogno di un processo di vendita più solido. Altre sono pronte a mettere l'AI al lavoro su lead generation e follow-up. Partiamo da dove sei tu.</p>
       </div>
@@ -446,17 +453,15 @@
 
   <!-- ── FORM ── -->
   <section class="coffee" id="coffee">
+    <p class="container day-one-line"><a href="/it/#how">Sei alle prime armi con l'AI? Inizia dal Day One.</a></p>
     <div class="container coffee-grid">
       <div>
-        <div class="label">Un caffè virtuale</div>
+        <div class="label">Prendiamo un caffè virtuale</div>
         <h2 class="title">Parliamo della tua crescita.</h2>
         <p class="intro">Raccontami qualcosa della tua attività e ti ricontatterò per fissare un caffè virtuale di 20 minuti. Oppure scrivi a <a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a>.</p>
       </div>
       <div>
-        <div class="card form-success" id="form-success" role="status">
-          <p>Grazie. Ti ricontatterò entro due giorni lavorativi per trovare un orario.</p>
-          <div class="sign">— Mark</div>
-        </div>
+        <div class="card form-success" id="form-success" role="status"></div>
         <form id="growth-form" novalidate>
           <div class="form-row">
             <div class="form-group">
@@ -499,9 +504,9 @@
               <select id="g-turnover" name="turnover" required>
                 <option value="" disabled selected>Scegli un'opzione</option>
                 <option value="Under $500k">Meno di $500k</option>
-                <option>$500k–$2m</option>
-                <option>$2m–$5m</option>
-                <option>$5m–$10m</option>
+                <option value="$500k–$2m">$500k–$2m</option>
+                <option value="$2m–$5m">$2m–$5m</option>
+                <option value="$5m–$10m">$5m–$10m</option>
                 <option value="$10m+">Oltre $10m</option>
               </select>
             </div>
@@ -532,8 +537,7 @@
             <textarea id="g-notes" name="notes" required></textarea>
           </div>
           <!-- spam trap: real people never see or fill this -->
-          <div class="hp" aria-hidden="true">
-            <label for="g-company2">Leave this empty</label>
+          <div class="hp" aria-hidden="true" hidden>
             <input type="text" id="g-company2" name="company2" tabindex="-1" autocomplete="off" />
           </div>
           <button type="submit" class="btn btn-lg form-submit" id="g-submit">Prenota il mio caffè virtuale</button>
@@ -554,26 +558,27 @@
         <div>
           <h4>Come funziona</h4>
           <ul>
-            <li><a href="/start-here">Inizia qui</a></li>
+            <li><a href="/it/start-here">Inizia qui</a></li>
             <li><a href="https://ai-ignite-assessment.vercel.app">Valutazione AI gratuita (in inglese)</a></li>
-            <li><a href="/it/#how">Day One</a></li>
+            <li><a href="/it/#how">Come funziona</a></li>
+            <li><a href="/it/growth">Growth Partner</a></li>
             <li><a href="/it/#faq">FAQ</a></li>
           </ul>
         </div>
         <div>
           <h4>Diari del Day One</h4>
           <ul>
-            <li><a href="/day-one-diaries-jesse.html">Found Kitchens &amp; Joinery</a></li>
-            <li><a href="/day-one-diaries-collectiveplay.html">Collective Play</a></li>
-            <li><a href="/day-one-diaries-emergingit.html">EmergingIT</a></li>
-            <li><a href="/day-one-diaries-inlineprojects.html">In-Line Projects</a></li>
+            <li><a href="/it/day-one-diaries-jesse.html">Found Kitchens &amp; Joinery</a></li>
+            <li><a href="/it/day-one-diaries-collectiveplay.html">Collective Play</a></li>
+            <li><a href="/it/day-one-diaries-emergingit.html">EmergingIT</a></li>
+            <li><a href="/it/day-one-diaries-inlineprojects.html">In-Line Projects</a></li>
           </ul>
         </div>
         <div>
           <h4>Contatti</h4>
           <ul>
             <li><a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a></li>
-            <li><a href="#coffee">Un caffè virtuale</a></li>
+            <li><a href="#coffee">Prendiamo un caffè virtuale</a></li>
           </ul>
         </div>
       </div>
@@ -620,12 +625,13 @@
           });
           if (!res.ok) throw new Error('Bad response');
           form.style.display = 'none';
+          success.innerHTML = '<p>Grazie. Ti ricontatterò entro due giorni lavorativi per trovare un orario.</p><div class="sign">— Mark</div>';
           success.style.display = 'block';
           success.scrollIntoView({ block: 'center' });
         } catch (err) {
           btn.disabled = false;
           btn.textContent = 'Prenota il mio caffè virtuale';
-          showError("Non è stato possibile inviare il messaggio. Riprova oppure scrivi a mark@aiignite.com.au.");
+          showError('Non è stato possibile inviare il messaggio. Riprova oppure scrivi a mark@aiignite.com.au.');
         }
       });
     })();

@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inizia qui: i video sull'AI che meritano il tuo tempo | AI Ignite</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="I brevi video che Mark consiglia nei suoi incontri individuali. Rispondi a tre domande veloci e vai direttamente a quelli adatti al tuo livello." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent: #E2611F;        /* logo orange */
+      --accent-btn: #DA581A;
+      --accent-dark: #C14C12;
+      --bg: #1B1B1B;
+      --bg-deep: #0E0E0E;
+      --card: #252525;
+      --line: rgba(255,255,255,0.07);
+      --text: #F4F4F3;
+      --muted: #A1A1A1;
+      --radius: 20px;
+      --head: 'Inter Tight', 'Inter', sans-serif;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --bar-h: 58px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    .container { max-width: 1280px; margin: 0 auto; width: 100%; }
+
+    em.serif {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent-btn);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 24px;
+      border-radius: 4px;
+      border: 1px solid var(--accent-btn);
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    .btn-white { background: #fff; color: #111; border-color: #fff; }
+
+    .btn-white:hover { background: #EDEDED; border-color: #EDEDED; }
+
+    .btn-outline { background: transparent; border-color: rgba(255,255,255,0.85); }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: #fff; }
+
+    .label {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .label::before { content: ''; width: 8px; height: 8px; background: var(--accent); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    /* ── HERO + NAV (as on the homepage) ── */
+    .hero {
+      position: relative;
+      padding: 24px 40px 60px;
+      border-radius: 0 0 24px 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(55% 75% at 78% 30%, rgba(150,78,38,0.45) 0%, transparent 70%),
+        radial-gradient(120% 90% at 85% 15%, #4A2615 0%, #2A1912 45%, #1A1310 100%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(rgba(255,255,255,0.10) 1px, transparent 1.4px) 0 0 / 30px 30px;
+      pointer-events: none;
+    }
+
+    .nav {
+      position: relative;
+      z-index: 10;
+      background: #1C1C1C;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      padding: 10px 10px 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav-logo { height: 32px; width: auto; }
+
+    .nav-links { display: flex; list-style: none; gap: 6px; }
+
+    .nav-links a {
+      display: block;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: #E4E4E4;
+      text-decoration: none;
+      font-size: 15px;
+      transition: border-color 0.15s;
+    }
+
+    .nav-links a:hover, .nav-links a.active { border-color: rgba(255,255,255,0.35); }
+    .nav-links a, .nav .btn { white-space: nowrap; }
+    .nav > a:first-child { flex-shrink: 0; }   /* never squash the logo */
+    @media (min-width: 1101px) and (max-width: 1160px) { .nav-links a { padding-left: 10px; padding-right: 10px; } }
+
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      padding-top: 64px;
+    }
+
+    .hero h1 {
+      font-family: var(--head);
+      font-size: clamp(30px, 3.4vw, 46px);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      margin-bottom: 16px;
+    }
+
+    .hero-sub {
+      font-size: 15.5px;
+      color: #B8B8B8;
+      max-width: 960px;
+      line-height: 1.65;
+    }
+
+    /* ── THE THREE QUESTIONS ── */
+    .quiz {
+      margin-top: 36px;
+      background: rgba(18,18,18,0.6);
+      border: 1px solid rgba(226,97,31,0.45);
+      box-shadow: 0 0 0 4px rgba(226,97,31,0.08), 0 24px 60px rgba(0,0,0,0.35);
+      border-radius: 16px;
+      padding: 8px 28px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .q { border-bottom: 1px solid rgba(255,255,255,0.08); padding: 18px 0; transition: opacity 0.3s ease; }
+
+    .q:last-of-type { border-bottom: none; }
+
+    .q-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5px;
+      color: #D8D8D8;
+      transition: all 0.25s ease;
+    }
+
+    .q-text {
+      flex: 1;
+      font-family: var(--head);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      transition: font-size 0.3s ease, color 0.3s ease;
+    }
+
+    .q-answer {
+      display: none;
+      flex-shrink: 0;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .q-options { display: none; flex-wrap: wrap; gap: 10px; margin: 18px 0 4px 40px; }
+
+    .opt {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opt:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+
+    .opt.is-picked { background: var(--accent-btn); border-color: var(--accent-btn); }
+
+    .q-options.is-multi .opt.is-picked::before { content: '✓ '; }
+
+    .q-hint { display: none; margin: 6px 0 0 40px; font-size: 13.5px; color: var(--muted); }
+
+    .q.is-current .q-hint { display: block; }
+
+    .opt-next {
+      background: #fff;
+      border: 1px solid #fff;
+      color: #111;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 11px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .opt-next:disabled { opacity: 0.3; cursor: default; }
+
+    /* current: full size and bright */
+    .q.is-current .q-text { font-size: 26px; color: #fff; }
+    .q.is-current .q-num { border-color: var(--accent); color: #fff; background: var(--accent-btn); }
+    .q.is-current .q-options { display: flex; }
+
+    /* upcoming: smaller and quieter, but the orange circle shows there are more to answer */
+    .q.is-upcoming .q-num { border-color: var(--accent); color: #fff; }
+    .q.is-upcoming .q-text { font-size: 17px; color: rgba(255,255,255,0.62); }
+
+    /* answered: shrunk, shows the answer with a tick, tap to change */
+    .q.is-answered { padding: 13px 0; }
+    .q.is-answered .q-head { cursor: pointer; }
+    .q.is-answered .q-text { font-size: 15px; color: var(--muted); font-family: 'Inter', sans-serif; letter-spacing: 0; }
+    .q.is-answered .q-num { border-color: rgba(226,97,31,0.6); color: var(--accent); }
+    .q.is-answered .q-answer { display: inline; }
+    .q.is-answered .q-head:hover .q-text { color: #fff; }
+
+    .quiz-result {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 0 22px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-family: var(--head);
+      font-size: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .quiz-result.show { display: flex; animation: rise 0.35s ease; }
+
+    .quiz-result .spark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .quiz-result strong { font-weight: 500; color: var(--accent); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .quiz-skip {
+      display: inline-block;
+      margin-top: 18px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.6);
+      font-family: inherit;
+      font-size: 14.5px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(255,255,255,0.25);
+    }
+
+    .quiz-skip:hover { color: #fff; text-decoration-color: #fff; }
+
+    /* ── STICKY STAGE BAR ── */
+    .stage-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--bar-h);
+      background: rgba(20,20,20,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 0 40px;
+    }
+
+    .stage-bar[hidden] { display: none; }
+
+    .stage-bar .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .stage-bar .container::-webkit-scrollbar { display: none; }
+
+    .sb-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px 7px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: none;
+      color: #CFCFCF;
+      font-family: inherit;
+      font-size: 14px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+
+    .sb-btn span {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #333;
+      color: #fff;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sb-btn:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+
+    .sb-btn.is-viewing { border-color: rgba(255,255,255,0.35); color: #fff; }
+
+    .sb-btn.is-theirs { background: rgba(226,97,31,0.16); border-color: rgba(226,97,31,0.6); color: #fff; }
+
+    .sb-btn.is-theirs span { background: var(--accent-btn); }
+
+    /* ── STAGES ── */
+    .stages[hidden] { display: none; }
+
+    .stage {
+      padding: 88px 40px;
+      scroll-margin-top: calc(var(--bar-h) - 1px);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      transition: opacity 0.3s ease;
+    }
+
+    .stage:first-child { border-top: none; }
+
+    .stage.is-past { opacity: 0.6; }
+
+    .stage.is-past:hover { opacity: 1; }
+
+    .stage.is-current {
+      background: radial-gradient(55% 70% at 0% 0%, rgba(226,97,31,0.12) 0%, transparent 70%), var(--bg);
+    }
+
+    .stage-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 28px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    .stage-num {
+      grid-row: span 2;
+      font-family: var(--head);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #5C5C5C;
+    }
+
+    .stage.is-current .stage-num { color: var(--accent); }
+
+    .stage-title {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 16px;
+    }
+
+    .stage-title h2 {
+      font-family: var(--head);
+      font-size: clamp(30px, 3.6vw, 44px);
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-here { background: var(--accent-btn); color: #fff; }
+
+    .badge-here::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #fff; }
+
+    .badge-next { border: 1px solid rgba(255,255,255,0.3); color: #DADADA; }
+
+    .badge-coming { border: 1px solid rgba(226,97,31,0.7); color: var(--accent); }
+
+    .stage-intro { color: var(--muted); font-size: 17px; line-height: 1.7; max-width: 960px; }
+
+    /* three to a row: each tile about 30% smaller than the old two-up layout */
+    .videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+    .v-card { overflow: hidden; display: flex; flex-direction: column; background: #222; }
+
+    .v-frame { position: relative; aspect-ratio: 16 / 9; background: #111; }
+
+    .v-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    /* quiet thumbnail until they press play, then the real YouTube player loads in its place */
+    .v-play {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: #111;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .v-play img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5) saturate(0.6);
+      transition: filter 0.25s ease;
+    }
+
+    .v-play::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,20,20,0.1) 40%, rgba(20,20,20,0.55) 100%);
+    }
+
+    .v-play-icon {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      z-index: 1;
+      width: 50px;
+      height: 50px;
+      margin: -25px 0 0 -25px;
+      border-radius: 50%;
+      background: rgba(20,20,20,0.6);
+      border: 1px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .v-play:hover img, .v-play:focus-visible img { filter: brightness(0.85) saturate(0.9); }
+
+    .v-play:hover .v-play-icon, .v-play:focus-visible .v-play-icon { background: var(--accent-btn); border-color: var(--accent-btn); }
+
+    .v-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
+
+    .v-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+
+    .v-preface {
+      font-family: var(--head);
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 11px 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .tag svg { width: 15px; height: 15px; flex: none; fill: currentColor; }
+
+    .tag-chatgpt { background: rgba(16,163,127,0.18); border-color: rgba(16,163,127,0.6); color: #7EE0C3; }
+
+    .tag-claude, .tag-claude-code { background: rgba(217,119,87,0.18); border-color: rgba(217,119,87,0.65); color: #F2B196; }
+
+    .tag-claude svg, .tag-claude-code svg { fill: #D97757; }
+
+    .tag-copilot { background: rgba(80,150,255,0.16); border-color: rgba(80,150,255,0.6); color: #A9CCFF; }
+
+    .tag-grok { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.55); color: #fff; }
+
+    .tag-all-ai-tools { background: rgba(226,97,31,0.12); border-color: rgba(226,97,31,0.5); color: #fff; }
+
+    .tag-gemini { background: rgba(49,134,255,0.16); border-color: rgba(49,134,255,0.6); color: #A6C8FF; }
+
+    .tag-deepseek { background: rgba(77,107,254,0.18); border-color: rgba(77,107,254,0.65); color: #AFBDFF; }
+
+    .tag-perplexity { background: rgba(34,184,205,0.15); border-color: rgba(34,184,205,0.6); color: #8CE1EC; }
+
+    .tag-openclaw { background: rgba(255,77,77,0.14); border-color: rgba(255,77,77,0.55); color: #FFA8A8; }
+
+    .tag-llama { background: rgba(0,130,251,0.15); border-color: rgba(0,130,251,0.6); color: #92C8FF; }
+
+    .tag-sm { font-size: 11.5px; gap: 5px; padding: 3px 9px 3px 7px; }
+
+    .tag-sm svg { width: 12px; height: 12px; }
+
+    /* ── WHICH AI IS BEST? (one small card under the questions) ── */
+    .feature { padding: 30px 40px; }
+
+    .feature-card {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      grid-template-areas: "thumb text" "thumb tags";
+      column-gap: 20px;
+      padding: 14px 20px 14px 14px;
+      background: #222;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+    }
+
+    .f-thumb { grid-area: thumb; align-self: center; position: relative; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; }
+
+    .f-text { grid-area: text; align-self: end; }
+
+    .f-thumb .v-play-icon { width: 38px; height: 38px; margin: -19px 0 0 -19px; }
+
+    .f-label { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+
+    .feature-card h3 { font-family: var(--head); font-size: 17px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+
+    .f-by { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+    .f-note { margin-top: 8px; }
+
+    .f-note p { font-size: 14px; color: #CFCFCF; line-height: 1.55; font-style: italic; }
+
+    .f-tags { grid-area: tags; align-self: start; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+    /* ── AI SECURITY (its own section, same small cards) ── */
+    .security { padding: 26px 40px 56px; }
+
+    .security-head { margin-bottom: 20px; }
+
+    .security-head h2 { font-family: var(--head); font-size: clamp(26px, 2.4vw, 32px); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; }
+
+    .security-head p { font-size: 16px; color: var(--muted); margin-top: 6px; }
+
+    .security-list { display: grid; gap: 16px; }
+
+    .security .feature-card { grid-template-areas: "thumb text" "thumb note"; }
+
+    .security .f-note { grid-area: note; align-self: start; }
+
+    /* video pop-up */
+    .lightbox {
+      width: min(960px, 92vw);
+      max-width: none;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: #000;
+      overflow: visible;
+      margin: auto;
+    }
+
+    .lightbox::backdrop { background: rgba(0,0,0,0.82); }
+
+    .lb-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; }
+
+    .lb-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .lb-close {
+      position: absolute;
+      top: -46px;
+      right: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(20,20,20,0.7);
+      color: #fff;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lb-close:hover { background: var(--accent-btn); border-color: var(--accent-btn); }
+
+    .tag-all-ai-tools svg { fill: none; stroke: var(--accent); }
+
+    .v-card h3 {
+      font-family: var(--head);
+      font-size: 17.5px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      color: #E6E6E6;
+      margin-bottom: 14px;
+    }
+
+    .v-note {
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.025);
+      border-left: 2px solid rgba(226,97,31,0.7);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .v-note span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #C9814F;
+      margin-bottom: 5px;
+    }
+
+    .v-note p { font-size: 14px; color: #C4C4C4; line-height: 1.6; font-style: italic; }
+
+    /* Mark's own words, so they read as a quote */
+    .v-note p::before, .f-note p::before { content: '\201C'; }
+
+    .v-note p::after, .f-note p::after { content: '\201D'; }
+
+    .sign { margin-top: 6px; font-size: 13px; font-weight: 500; color: #C9814F; }
+
+    .v-fine { margin-top: 12px; font-size: 12.5px; color: #8E8E8E; line-height: 1.5; }
+
+    .v-soon {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 200px;
+      border-style: dashed;
+      border-color: rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.02);
+    }
+
+    .v-soon .spark {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(226,97,31,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .v-soon h3 { font-family: var(--head); font-size: 18px; font-weight: 500; letter-spacing: -0.015em; margin-bottom: 8px; color: #E6E6E6; }
+
+    .v-soon p { color: var(--muted); font-size: 14px; }
+
+    /* ── CLOSING (orange banner, as on the homepage) ── */
+    .cta-wrap { padding: 40px 12px 0; background: var(--bg); }
+
+    .cta {
+      border-radius: 20px;
+      padding: 104px 32px;
+      text-align: center;
+      background:
+        radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1.4px) 0 0 / 30px 30px,
+        radial-gradient(90% 120% at 15% 110%, #FFB27A 0%, transparent 45%),
+        linear-gradient(160deg, #2A160D 0%, #A53A0C 38%, #E2611F 72%, #F08A4B 100%);
+    }
+
+    .cta h2 {
+      font-family: var(--head);
+      font-size: clamp(38px, 4.8vw, 64px);
+      font-weight: 500;
+      line-height: 1.04;
+      letter-spacing: -0.045em;
+      margin-bottom: 18px;
+    }
+
+    .cta p { font-size: 18px; color: rgba(255,255,255,0.92); max-width: 600px; margin: 0 auto 36px; }
+
+    .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* ── FOOTER (as on the homepage) ── */
+    footer { background: var(--bg-deep); padding: 88px 40px 40px; }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-top .nav-logo { height: 30px; margin-bottom: 18px; }
+
+    .footer-top p { color: var(--muted); font-size: 15px; max-width: 360px; }
+
+    .footer-top h4 { font-family: var(--head); font-size: 19px; font-weight: 500; margin-bottom: 18px; }
+
+    .footer-top ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+    .footer-top a { color: var(--muted); text-decoration: none; font-size: 15px; }
+
+    .footer-top a:hover { color: var(--text); }
+
+    .wordmark {
+      font-family: var(--head);
+      font-weight: 500;
+      font-size: min(calc((100vw - 80px) / 3.3), 385px);
+      line-height: 0.82;
+      padding-bottom: 0.16em;
+      letter-spacing: -0.06em;
+      color: #F2F2F2;
+      white-space: nowrap;
+      margin: 56px 0 40px;
+      text-align: center;
+    }
+
+    .wordmark span { color: var(--accent); }
+
+    .footer-bottom { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .nav-links { display: none; }
+      .videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 860px) {
+      .hero { padding: 16px 16px 44px; }
+      .hero-body { padding: 48px 8px 0; }
+      .stage-bar { padding: 0 16px; }
+      .feature { padding: 24px 16px; }
+      .security { padding: 20px 16px 44px; }
+      .stage { padding: 72px 24px; }
+      .videos { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-top > div:first-child { grid-column: 1 / -1; }
+      footer { padding: 72px 24px 32px; }
+      .wordmark { font-size: calc((100vw - 48px) / 3.3); }
+    }
+
+    @media (max-width: 560px) {
+      :root { --bar-h: 54px; }
+      .nav-logo { height: 26px; }
+      .nav .btn { padding: 10px 14px; font-size: 14px; }
+      .quiz { padding: 4px 18px; margin-top: 36px; }
+      .q.is-current .q-text { font-size: 21px; }
+      .q.is-upcoming .q-text { font-size: 15.5px; }
+      .q.is-answered .q-head { flex-wrap: wrap; row-gap: 2px; }
+      .q.is-answered .q-text { flex-basis: calc(100% - 40px); font-size: 14px; }
+      .q.is-answered .q-answer { margin-left: 40px; }
+      .q-options { margin-left: 0; gap: 8px; }
+      .opt { padding: 10px 16px; font-size: 14.5px; }
+      .quiz-result { font-size: 20px; }
+      .stage { padding: 60px 16px; }
+      .feature-card { grid-template-columns: 128px 1fr; grid-template-areas: "thumb text" "tags tags"; column-gap: 14px; padding: 12px; }
+      .f-text { align-self: center; }
+      .f-note { display: none; }
+      .security .feature-card { grid-template-areas: "thumb text" "note note"; }
+      .security .f-note { display: block; margin-top: 12px; }
+      .stage-head { grid-template-columns: 1fr; margin-bottom: 32px; }
+      .stage-num { grid-row: auto; font-size: 40px; }
+      .v-body { padding: 20px 18px 20px; }
+      .cta-wrap { padding: 24px 8px 0; }
+      .cta { padding: 76px 20px; }
+      .cta-actions .btn { width: 100%; }
+      footer { padding: 64px 16px 28px; }
+      .wordmark { font-size: calc((100vw - 32px) / 3.3); }
+      .footer-bottom { flex-direction: column; }
+    }
+
+    /* Italian labels are longer, so the menu sits a little tighter */
+    @media (min-width: 1101px) and (max-width: 1260px) { .nav-links a { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
+    @media (max-width: 350px) { .nav .btn { padding: 9px 11px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO + QUESTIONS ── -->
+  <header class="hero">
+    <nav class="nav container">
+      <a href="/it/"><img src="/AI-Ignite-EmberBurst-lockup-transparent.png" alt="AI Ignite" class="nav-logo" /></a>
+      <ul class="nav-links">
+        <li><a href="/it/">Home</a></li>
+        <li><a href="/it/start-here" class="active">Inizia qui</a></li>
+        <li><a href="/it/#how">Come funziona</a></li>
+        <li><a href="/it/#diaries">Diari del Day One</a></li>
+        <li><a href="/it/#why">Chi sono</a></li>
+        <li><a href="/it/growth">Growth Partner</a></li>
+        <li><a href="/it/#faq">FAQ</a></li>
+      </ul>
+      <a href="/it/#contact" class="btn">Prenota una chiamata</a>
+    </nav>
+
+    <div class="hero-body container">
+      <div class="label">Inizia qui</div>
+      <h1>Lascia perdere il rumore. Questi sono i video che meritano il tuo <em class="serif">tempo.</em></h1>
+      <p class="hero-sub">Sono i video che consiglio nei miei incontri individuali, quelli che hanno davvero fatto scattare la scintilla. Spero ti siano utili quanto lo sono stati per loro, per la tua attività e per molto altro. Sono tutti brevi e partono dalle basi. Rispondi a tre domande veloci e ti porto direttamente a quelli adatti al tuo livello. I video sono in inglese: su YouTube puoi attivare i sottotitoli.</p>
+
+      <div class="quiz" id="quiz">
+        <!-- the three questions are drawn here by the script below -->
+        <div class="quiz-result" id="quiz-result" aria-live="polite"></div>
+      </div>
+      <button type="button" class="quiz-skip" id="quiz-skip">Salta, mostrami tutto</button>
+    </div>
+  </header>
+
+  <!-- ── WHICH AI IS BEST? (from start-here-videos.js) ── -->
+  <section class="feature" id="feature" hidden>
+    <div class="container"><div class="feature-card" id="feature-card"></div></div>
+  </section>
+
+  <!-- ── AI SECURITY (from start-here-videos.js) ── -->
+  <section class="security" id="ai-security" hidden>
+    <div class="container">
+      <div class="security-head" id="security-head"></div>
+      <div class="security-list" id="security-list"></div>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Video">
+    <button type="button" class="lb-close" id="lb-close" aria-label="Chiudi il video">&times;</button>
+    <div class="lb-frame" id="lb-frame"></div>
+  </dialog>
+
+  <!-- ── STICKY STAGE BAR ── -->
+  <nav class="stage-bar" id="stage-bar" aria-label="Fasi" hidden>
+    <div class="container" id="stage-bar-inner"></div>
+  </nav>
+
+  <!-- ── THE FOUR STAGES (drawn from start-here-videos.js) ── -->
+  <main class="stages" id="stages" hidden></main>
+
+  <!-- ── CLOSING ── -->
+  <div class="cta-wrap">
+    <div class="cta">
+      <h2>Vuoi andare <em class="serif">avanti?</em></h2>
+      <p>Se è scattato qualcosa, mi farebbe piacere saperlo. Fai la valutazione gratuita (in inglese) per capire a che punto sei davvero, oppure prendiamo un caffè o facciamo una chiamata.</p>
+      <div class="cta-actions">
+        <a href="https://ai-ignite-assessment.vercel.app" class="btn btn-white">Fai la valutazione AI gratuita</a>
+        <a href="/it/#contact" class="btn btn-outline">Un caffè o una chiamata</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <img src="/AI-Ignite-EmberBurst-lockup-transparent.png" alt="AI Ignite" class="nav-logo" />
+          <p>Aiutiamo le imprese guidate dal titolare a iniziare con l'AI e a far crescere le vendite.</p>
+        </div>
+        <div>
+          <h4>Come funziona</h4>
+          <ul>
+            <li><a href="/it/start-here">Inizia qui</a></li>
+            <li><a href="https://ai-ignite-assessment.vercel.app">Valutazione AI gratuita (in inglese)</a></li>
+            <li><a href="/it/#how">Come funziona</a></li>
+            <li><a href="/it/growth">Growth Partner</a></li>
+            <li><a href="/it/#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Diari del Day One</h4>
+          <ul>
+            <li><a href="/it/day-one-diaries-jesse.html">Found Kitchens &amp; Joinery</a></li>
+            <li><a href="/it/day-one-diaries-collectiveplay.html">Collective Play</a></li>
+            <li><a href="/it/day-one-diaries-emergingit.html">EmergingIT</a></li>
+            <li><a href="/it/day-one-diaries-inlineprojects.html">In-Line Projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contatti</h4>
+          <ul>
+            <li><a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a></li>
+            <li><a href="/it/#contact">Prenota una chiamata</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wordmark">AI Ignite<span>.</span></div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AI Ignite. Tutti i diritti riservati.</p>
+        <p>aiignite.com.au</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/it/start-here-videos.js"></script>
+  <script>
+    (function () {
+      const STAGES = window.START_HERE_STAGES || [];
+      const CHATGPT_NOTE = 'Il video mostra ChatGPT, ma Claude, Copilot, Gemini e Grok funzionano allo stesso modo. Stessa idea, pulsanti diversi.';
+
+      const QUESTIONS = [
+        { key: 'freq', text: "Quanto spesso usi l'AI in questo momento?",
+          options: [['never', 'Mai'], ['sometimes', 'Ogni tanto'], ['daily', 'Quasi ogni giorno']] },
+        { key: 'tool', text: 'Quale strumento usi, o vorresti usare?', multi: true, hint: 'Scegli tutti quelli che ti interessano',
+          options: [['chatgpt', 'ChatGPT'], ['claude', 'Claude'], ['copilot', 'Copilot'], ['grok', 'Grok'], ['unsure', 'Non lo so']] },
+        { key: 'ready', text: 'Ti senti vicino a costruire qualcosa di tuo?',
+          options: [['no', 'Non ancora'], ['maybe', 'Forse'], ['yes', 'Sì, ci sono']] }
+      ];
+
+      const quiz = document.getElementById('quiz');
+      const result = document.getElementById('quiz-result');
+      const stagesEl = document.getElementById('stages');
+      const bar = document.getElementById('stage-bar');
+      const barInner = document.getElementById('stage-bar-inner');
+
+      let answers = { freq: null, tool: null, ready: null };
+      let active = 0;          // index of the question being asked, or null when all are answered
+      let placed = null;       // index of their stage, or null in "show me everything"
+      let draft = null;        // picks so far on a multi-select question, confirmed with Next
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      // smooth scroll to a stage, with an instant jump if smooth scrolling is off or doesn't move the page
+      function goTo(el) {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const startY = window.scrollY;
+        el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
+        setTimeout(() => {
+          if (Math.abs(window.scrollY - startY) < 2 && Math.abs(el.getBoundingClientRect().top) > 80) {
+            el.scrollIntoView({ behavior: 'instant', block: 'start' });
+          }
+        }, 900);
+      }
+
+      function firstUnanswered() {
+        const i = QUESTIONS.findIndex(q => !answers[q.key]);
+        return i === -1 ? null : i;
+      }
+
+      function labelFor(q, value) {
+        if (Array.isArray(value)) return value.map(v => labelFor(q, v)).join(', ');
+        const o = q.options.find(o => o[0] === value);
+        return o ? o[1] : '';
+      }
+
+      // "Not sure" stands alone; picking a tool clears it, picking it clears the tools
+      function toggleDraft(value) {
+        if (value === 'unsure') draft = draft.includes('unsure') ? [] : ['unsure'];
+        else {
+          draft = draft.filter(v => v !== 'unsure');
+          draft = draft.includes(value) ? draft.filter(v => v !== value) : draft.concat(value);
+        }
+        renderQuiz();
+      }
+
+      /* ── questions ── */
+      function renderQuiz() {
+        quiz.querySelectorAll('.q').forEach(el => el.remove());
+        QUESTIONS.forEach((q, i) => {
+          const state = i === active ? 'is-current' : (answers[q.key] ? 'is-answered' : 'is-upcoming');
+          const el = document.createElement('div');
+          el.className = 'q ' + state;
+          const head = state === 'is-answered' ? 'button' : 'div';
+          if (q.multi && state === 'is-current' && draft === null) draft = (answers[q.key] || []).slice();
+          const isPicked = v => q.multi && state === 'is-current' ? draft.includes(v) : answers[q.key] === v;
+          el.innerHTML =
+            '<' + head + ' class="q-head"' + (head === 'button' ? ' type="button" aria-label="Cambia la tua risposta: ' + esc(q.text) + '"' : '') + '>' +
+              '<span class="q-num">' + (i + 1) + '</span>' +
+              '<span class="q-text">' + esc(q.text) + '</span>' +
+              '<span class="q-answer">' + esc(labelFor(q, answers[q.key])) + ' ✓</span>' +
+            '</' + head + '>' +
+            (q.hint ? '<p class="q-hint">' + esc(q.hint) + '</p>' : '') +
+            '<div class="q-options' + (q.multi ? ' is-multi' : '') + '">' +
+              q.options.map(o => '<button type="button" class="opt' + (isPicked(o[0]) ? ' is-picked' : '') + '" data-value="' + o[0] + '"' +
+                (q.multi ? ' aria-pressed="' + isPicked(o[0]) + '"' : '') + '>' + esc(o[1]) + '</button>').join('') +
+              (q.multi && state === 'is-current' ? '<button type="button" class="opt-next"' + (draft.length ? '' : ' disabled') + '>Avanti →</button>' : '') +
+            '</div>';
+          if (state === 'is-answered') {
+            el.querySelector('.q-head').addEventListener('click', () => { active = i; draft = null; result.classList.remove('show'); renderQuiz(); });
+          }
+          el.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () =>
+            q.multi ? toggleDraft(b.dataset.value) : pick(q.key, b.dataset.value)));
+          const next = el.querySelector('.opt-next');
+          if (next) next.addEventListener('click', () => { const picks = draft; draft = null; pick(q.key, picks); });
+          quiz.insertBefore(el, result);
+        });
+      }
+
+      function pick(key, value) {
+        answers[key] = value;
+        active = firstUnanswered();
+        renderQuiz();
+        if (active === null) place();
+      }
+
+      /* ── placement ── */
+      function stageFor(a) {
+        if (a.freq === 'never') return 0;
+        if (a.freq === 'sometimes') return 1;
+        return a.ready === 'yes' ? 3 : 2;      // most days
+      }
+
+      // ChatGPT first only for people who picked ChatGPT and not Claude;
+      // Grok first only for people who picked Grok and neither of those;
+      // Claude, Copilot, Not sure and "ChatGPT and Claude" all default to Claude
+      function preferredTool(a) {
+        const t = a.tool || [];
+        if (t.includes('claude')) return 'Claude';
+        if (t.includes('chatgpt')) return 'ChatGPT';
+        return t.includes('grok') ? 'Grok' : 'Claude';
+      }
+
+      function youreAt(name) {
+        return 'La tua fase: <strong>' + esc(name) + '</strong>';
+      }
+
+      function place() {
+        placed = stageFor(answers);
+        const comingUp = answers.ready === 'yes' && answers.freq !== 'daily';
+        renderStages(placed, preferredTool(answers), comingUp);
+        const target = document.getElementById(STAGES[placed].id);
+        result.innerHTML = '<span class="spark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span>' +
+          '<span>' + youreAt(STAGES[placed].name) + '</span>';
+        result.classList.add('show');
+        setTimeout(() => goTo(target), 1100);
+      }
+
+      function showEverything() {
+        placed = null;
+        result.classList.remove('show');
+        renderStages(null, answers.tool ? preferredTool(answers) : 'Claude', false);
+        goTo(document.getElementById(STAGES[0].id));
+      }
+
+      /* ── stages and videos ── */
+      // the YouTube player only loads when they press play, so the page stays calm and quick
+      function playVideo(frame) {
+        const src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(frame.dataset.yt) +
+          '?rel=0&autoplay=1' + (frame.dataset.start ? '&start=' + Number(frame.dataset.start) : '');
+        frame.innerHTML = '<iframe src="' + src + '" title="' + esc(frame.dataset.title) + '" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+          'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+      }
+
+      // tool logos for the tags (from Lobe Icons)
+      const TOOL_ICONS = {
+        "ChatGPT": "<path d=\"M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z\"/>",
+        "Claude": "<path d=\"M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z\"/>",
+        "Claude Code": "<path clip-rule=\"evenodd\" d=\"M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z\"/>",
+        "Copilot": "<path d=\"M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761\"/><path d=\"M16.295 5.29l-0.242 0.986h-2.32c-1.721 0-3.22 1.197-3.638 2.902l-2.101 8.593H3.798c-2.44 0-4.229-2.342-3.637-4.761l2.106-8.612c0.557-2.274 2.556-3.87 4.85-3.87h5.54c2.44 0 4.23 2.343 3.638 4.761M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761\"/><path d=\"M7.752 18.758l0.242-0.986h2.321c1.72 0 3.22-1.197 3.637-2.903l2.102-8.593h4.196c2.439 0 4.228 2.343 3.637 4.762l-2.107 8.611c-0.556 2.274-2.555 3.87-4.85 3.87h-5.54c-2.44 0-4.229-2.342-3.638-4.761\"/>",
+        "Grok": "<path d=\"M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.83c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815\"/>"
+      };
+      TOOL_ICONS["Gemini"] = "<path d=\"M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z\"/>";
+      TOOL_ICONS["DeepSeek"] = "<path d=\"M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z\"/>";
+      TOOL_ICONS["Perplexity"] = "<path d=\"M19.785 0v7.272H22.5V17.62h-2.935V24l-7.037-6.194v6.145h-1.091v-6.152L4.392 24v-6.465H1.5V7.188h2.884V0l7.053 6.494V.19h1.09v6.49L19.786 0zm-7.257 9.044v7.319l5.946 5.234V14.44l-5.946-5.397zm-1.099-.08l-5.946 5.398v7.235l5.946-5.234V8.965zm8.136 7.58h1.844V8.349H13.46l6.105 5.54v2.655zm-8.982-8.28H2.59v8.195h1.8v-2.576l6.192-5.62zM5.475 2.476v4.71h5.115l-5.115-4.71zm13.219 0l-5.115 4.71h5.115v-4.71z\"/>";
+      TOOL_ICONS["OpenClaw"] = "<path d=\"M9.046 7.104a.527.527 0 110 1.055.527.527 0 010-1.055z\"/><path d=\"M15.376 7.104a.528.528 0 110 1.056.528.528 0 010-1.056z\"/><path d=\"M16.877 1.912c.58-.27 1.14-.323 1.616-.037a.317.317 0 01-.326.542c-.227-.136-.547-.153-1.022.068-.352.165-.765.45-1.234.866 2.683 1.17 4.4 3.5 5.148 5.921a6.421 6.421 0 00-.704.184c-.578.016-1.174.204-1.502.735-.338.55-.268 1.276.072 2.069l.005.012.007.014c.523 1.045 1.318 1.91 2.2 2.284-.912 3.274-3.44 6.144-5.972 6.988v2.109h-2.11v-2.11c-1.043.417-2.086.01-2.11 0v2.11h-2.11v-2.11c-2.531-.843-5.061-3.713-5.973-6.987.882-.373 1.678-1.238 2.2-2.284l.007-.014.006-.012c.34-.793.41-1.518.071-2.069-.327-.531-.923-.719-1.503-.735a6.409 6.409 0 00-.704-.183c.749-2.421 2.466-4.751 5.149-5.922-.47-.416-.88-.701-1.234-.866-.474-.221-.794-.204-1.021-.068a.318.318 0 01-.435-.109.317.317 0 01.109-.433c.476-.286 1.036-.233 1.615.037.49.229 1.031.628 1.621 1.182A9.924 9.924 0 0112 2.568c1.199 0 2.284.19 3.256.526.59-.554 1.13-.953 1.62-1.182zM8.835 6.577a1.266 1.266 0 100 2.532 1.266 1.266 0 000-2.532zm6.33 0a1.267 1.267 0 100 2.533 1.267 1.267 0 000-2.533z\"/><path d=\"M.395 13.118c-.966-1.932-.163-3.863 2.41-3.365v-.001l.05.01c.084.018.17.038.26.06.033.009.067.017.1.027.084.022.168.048.255.076l.09.027c.528 0 .95.158 1.16.501.212.343.212.87-.105 1.61-.085.17-.178.333-.276.489l-.01.017a4.967 4.967 0 01-.62.791l-.019.02c-1.092 1.117-2.496 1.336-3.295-.262z\"/><path d=\"M21.193 9.753c2.574-.5 3.378 1.433 2.411 3.365-.58 1.159-1.476 1.361-2.342.96l-.011-.005a2.419 2.419 0 01-.114-.056l-.019-.01a2.751 2.751 0 01-.115-.067l-.023-.014c-.035-.022-.071-.044-.106-.068l-.05-.035c-.55-.388-1.062-1.007-1.44-1.76-.276-.647-.311-1.132-.174-1.472.176-.439.636-.639 1.23-.639.032-.011.066-.02.099-.03.08-.026.16-.05.238-.072l.117-.03a5.502 5.502 0 01.3-.067z\"/>";
+      TOOL_ICONS["Llama"] = "<path d=\"M6.897 4c1.915 0 3.516.932 5.43 3.376l.282-.373c.19-.246.383-.484.58-.71l.313-.35C14.588 4.788 15.792 4 17.225 4c1.273 0 2.469.557 3.491 1.516l.218.213c1.73 1.765 2.917 4.71 3.053 8.026l.011.392.002.25c0 1.501-.28 2.759-.818 3.7l-.14.23-.108.153c-.301.42-.664.758-1.086 1.009l-.265.142-.087.04a3.493 3.493 0 01-.302.118 4.117 4.117 0 01-1.33.208c-.524 0-.996-.067-1.438-.215-.614-.204-1.163-.56-1.726-1.116l-.227-.235c-.753-.812-1.534-1.976-2.493-3.586l-1.43-2.41-.544-.895-1.766 3.13-.343.592C7.597 19.156 6.227 20 4.356 20c-1.21 0-2.205-.42-2.936-1.182l-.168-.184c-.484-.573-.837-1.311-1.043-2.189l-.067-.32a8.69 8.69 0 01-.136-1.288L0 14.468c.002-.745.06-1.49.174-2.23l.1-.573c.298-1.53.828-2.958 1.536-4.157l.209-.34c1.177-1.83 2.789-3.053 4.615-3.16L6.897 4zm-.033 2.615l-.201.01c-.83.083-1.606.673-2.252 1.577l-.138.199-.01.018c-.67 1.017-1.185 2.378-1.456 3.845l-.004.022a12.591 12.591 0 00-.207 2.254l.002.188c.004.18.017.36.04.54l.043.291c.092.503.257.908.486 1.208l.117.137c.303.323.698.492 1.17.492 1.1 0 1.796-.676 3.696-3.641l2.175-3.4.454-.701-.139-.198C9.11 7.3 8.084 6.616 6.864 6.616zm10.196-.552l-.176.007c-.635.048-1.223.359-1.82.933l-.196.198c-.439.462-.887 1.064-1.367 1.807l.266.398c.18.274.362.56.55.858l.293.475 1.396 2.335.695 1.114c.583.926 1.03 1.6 1.408 2.082l.213.262c.282.326.529.54.777.673l.102.05c.227.1.457.138.718.138.176.002.35-.023.518-.073.338-.104.61-.32.813-.637l.095-.163.077-.162c.194-.459.29-1.06.29-1.785l-.006-.449c-.08-2.871-.938-5.372-2.2-6.798l-.176-.189c-.67-.683-1.444-1.074-2.27-1.074z\"/>";
+      TOOL_ICONS['All AI tools'] = '<path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" stroke-width="2.4" stroke-linecap="round"/>';
+
+      // Mark signs off each of his notes
+      const SIGN = '<div class="sign">\u2014 Mark</div>';
+
+      function toolTag(tool, small) {
+        const icon = TOOL_ICONS[tool] ? '<svg viewBox="0 0 24 24" fill-rule="evenodd" aria-hidden="true">' + TOOL_ICONS[tool] + '</svg>' : '';
+        return '<span class="tag tag-' + tool.toLowerCase().replace(/\s+/g, '-') + (small ? ' tag-sm' : '') + '">' + icon + esc(tool === 'All AI tools' ? 'Tutti gli strumenti AI' : tool) + '</span>';
+      }
+
+      // the one "which AI is best?" video, in a small card that opens a pop-up player
+      function renderFeature() {
+        const f = window.START_HERE_FEATURE;
+        if (!f) return;
+        document.getElementById('feature-card').innerHTML =
+          '<div class="f-thumb">' +
+            '<button type="button" class="v-play" aria-label="Riproduci: ' + esc(f.title) + '">' +
+              '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(f.youtube) + '/hqdefault.jpg" alt="" loading="lazy" />' +
+              '<span class="v-play-icon"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.8 8z" fill="#fff"/></svg></span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="f-text">' +
+            (f.label ? '<p class="f-label">' + esc(f.label) + '</p>' : '') +
+            '<h3>' + esc(f.title) + '</h3>' +
+            '<p class="f-by">' + [f.by, f.length].filter(Boolean).map(esc).join(' · ') + '</p>' +
+            (f.note ? '<div class="f-note"><p>' + esc(f.note) + '</p>' + SIGN + '</div>' : '') +
+          '</div>' +
+          '<div class="f-tags">' + (f.tools || []).map(t => toolTag(t, true)).join('') + '</div>';
+        document.getElementById('feature').hidden = false;
+        document.querySelector('#feature-card .v-play').addEventListener('click', () => openLightbox(f));
+      }
+
+      // the AI Security section: a heading, then one small card per video
+      function renderSecurity() {
+        const s = window.START_HERE_SECURITY;
+        if (!s || !s.videos.length) return;
+        document.getElementById('security-head').innerHTML = '<h2>' + esc(s.title) + '</h2>' + (s.intro ? '<p>' + esc(s.intro) + '</p>' : '');
+        const list = document.getElementById('security-list');
+        list.innerHTML = s.videos.map(v =>
+          '<article class="feature-card">' +
+            '<div class="f-thumb">' +
+              '<button type="button" class="v-play" aria-label="Riproduci: ' + esc(v.title) + '">' +
+                '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.youtube) + '/hqdefault.jpg" alt="" loading="lazy" />' +
+                '<span class="v-play-icon"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.8 8z" fill="#fff"/></svg></span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="f-text">' +
+              '<h3>' + esc(v.title) + '</h3>' +
+              '<p class="f-by">' + [v.by, v.length].filter(Boolean).map(esc).join(' · ') + '</p>' +
+            '</div>' +
+            (v.note ? '<div class="f-note"><p>' + esc(v.note) + '</p>' + SIGN + '</div>' : '') +
+          '</article>').join('');
+        list.querySelectorAll('.v-play').forEach((b, i) => b.addEventListener('click', () => openLightbox(s.videos[i])));
+        document.getElementById('ai-security').hidden = false;
+      }
+
+      const lightbox = document.getElementById('lightbox');
+      const lbFrame = document.getElementById('lb-frame');
+      function openLightbox(v) {
+        lbFrame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.youtube) +
+          '?rel=0&autoplay=1' + (v.start ? '&start=' + Number(v.start) : '') + '" title="' + esc(v.title) + '" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" ' +
+          'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+        lightbox.showModal();
+      }
+      lightbox.addEventListener('close', () => { lbFrame.innerHTML = ''; });   // stops the video
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) lightbox.close(); });   // click outside the video
+      document.getElementById('lb-close').addEventListener('click', () => lightbox.close());
+
+      function videoCard(v) {
+        const id = encodeURIComponent(v.youtube);
+        return '<article class="card v-card">' +
+          '<div class="v-frame" data-yt="' + esc(v.youtube) + '" data-start="' + (v.start ? Number(v.start) : '') + '" data-title="' + esc(v.title) + '">' +
+            '<button type="button" class="v-play" aria-label="Riproduci: ' + esc(v.title) + '">' +
+              '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" />' +
+              '<span class="v-play-icon"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M5 3.2v9.6L12.8 8z" fill="#fff"/></svg></span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="v-body">' +
+            (v.preface ? '<p class="v-preface">' + esc(v.preface) + '</p>' : '') +
+            '<div class="v-meta">' + toolTag(v.tool) + (v.by ? '<span>' + esc(v.by) + '</span>' : '') + '</div>' +
+            '<h3>' + esc(v.title) + '</h3>' +
+            '<div class="v-note"><span>Cosa mi piace di questo video</span><p>' + esc(v.note) + '</p>' + SIGN + '</div>' +
+            (v.tool === 'ChatGPT' ? '<p class="v-fine">' + CHATGPT_NOTE + '</p>' : '') +
+          '</div>' +
+        '</article>';
+      }
+
+      function soonCard() {
+        return '<div class="card v-soon">' +
+          '<div class="spark"><svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 1.5v13M1.5 8h13M3.4 3.4l9.2 9.2M12.6 3.4l-9.2 9.2" stroke="#E2611F" stroke-width="1.6" stroke-linecap="round"/></svg></div>' +
+          '<h3>Altri video in arrivo</h3>' +
+          '<p>Sto scegliendo quelli che meritano il tuo tempo per questa fase. Torna a trovarmi presto.</p>' +
+        '</div>';
+      }
+
+      function renderStages(current, tool, comingUp) {
+        stagesEl.innerHTML = STAGES.map((s, i) => {
+          let cls = 'stage', badge = '';
+          if (current !== null) {
+            if (i === current) { cls += ' is-current'; badge = '<span class="badge badge-here">Sei qui</span>'; }
+            else if (i < current) cls += ' is-past';
+            else {
+              cls += ' is-future';
+              if (comingUp && i === STAGES.length - 1) badge = '<span class="badge badge-coming">In arrivo</span>';
+              else if (i === current + 1) badge = '<span class="badge badge-next">Il prossimo passo</span>';
+            }
+          }
+          // videos for every tool first, then their tool, otherwise keep the order in the data file;
+          // a video marked last: true always stays at the end of its row
+          const rank = v => v.last ? 3 : v.tool === 'All AI tools' ? 0 : (v.tool.startsWith(tool) ? 1 : 2);
+          const vids = s.videos.slice().sort((a, b) => rank(a) - rank(b));
+          return '<section class="' + cls + '" id="' + s.id + '"><div class="container">' +
+            '<div class="stage-head">' +
+              '<div class="stage-num">0' + (i + 1) + '</div>' +
+              '<div class="stage-title"><h2>' + esc(s.name) + '</h2>' + badge + '</div>' +
+              '<p class="stage-intro">' + esc(s.intro) + '</p>' +
+            '</div>' +
+            '<div class="videos">' + (vids.length ? vids.map(videoCard).join('') : soonCard()) + '</div>' +
+          '</div></section>';
+        }).join('');
+        stagesEl.hidden = false;
+
+        barInner.innerHTML = STAGES.map((s, i) =>
+          '<button type="button" class="sb-btn' + (i === current ? ' is-theirs' : '') + '" data-target="' + s.id + '">' +
+            '<span>' + (i + 1) + '</span>' + esc(s.name) + '</button>').join('');
+        bar.hidden = false;
+        barInner.querySelectorAll('.sb-btn').forEach(b => b.addEventListener('click', () =>
+          goTo(document.getElementById(b.dataset.target))));
+        centerTheirs();
+        watchStages();
+      }
+
+      // on narrow screens, scroll the stage bar so their stage sits fully in view
+      function centerTheirs() {
+        const theirs = barInner.querySelector('.is-theirs');
+        if (!theirs) return;
+        const left = theirs.getBoundingClientRect().left - barInner.getBoundingClientRect().left + barInner.scrollLeft;
+        barInner.scrollLeft = left - (barInner.clientWidth - theirs.offsetWidth) / 2;
+      }
+      window.addEventListener('load', centerTheirs);
+
+      // mark the stage currently on screen in the bar
+      let observer;
+      function watchStages() {
+        if (observer) observer.disconnect();
+        if (!('IntersectionObserver' in window)) return;
+        observer = new IntersectionObserver(entries => {
+          entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            barInner.querySelectorAll('.sb-btn').forEach(b => b.classList.toggle('is-viewing', b.dataset.target === en.target.id));
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        stagesEl.querySelectorAll('.stage').forEach(s => observer.observe(s));
+      }
+
+      /* ── start ── */
+      stagesEl.addEventListener('click', e => {
+        const btn = e.target.closest('.v-play');
+        if (btn) playVideo(btn.parentElement);
+      });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';   // a reload starts back at the questions
+      document.getElementById('quiz-skip').addEventListener('click', showEverything);
+      renderFeature();
+      renderSecurity();
+      // answers are never saved, so every visit or reload starts fresh; clear any saved by earlier versions
+      try { localStorage.removeItem('aiIgniteStartHere'); } catch (e) { /* no storage available */ }
+      renderQuiz();
+    })();
+  </script>
+</body>
+</html>

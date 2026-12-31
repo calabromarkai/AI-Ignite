@@ -218,6 +218,8 @@
     .nav-links a:hover, .nav-links a.active { border-color: rgba(255,255,255,0.35); }
 
     .nav-links a, .nav .btn { white-space: nowrap; }
+    .nav > a:first-child { flex-shrink: 0; }   /* never squash the logo */
+    @media (min-width: 1101px) and (max-width: 1160px) { .nav-links a { padding-left: 10px; padding-right: 10px; } }
 
     .hero-body {
       position: relative;
@@ -235,7 +237,7 @@
       line-height: 1.02;
       letter-spacing: -0.045em;
       max-width: 860px;
-      margin-bottom: 28px;
+      margin-bottom: 40px;
     }
 
     .hero h1 em.serif { font-size: 1.08em; }
@@ -250,7 +252,7 @@
 
     .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
 
-    .hero-note { font-size: 13.5px; color: rgba(255,255,255,0.55); margin-top: 16px; }
+    .hero-note { font-size: 18px; line-height: 1.55; color: #E2E2E2; max-width: 540px; margin-top: 24px; }
 
     /* Day One card (sits where LeadCraft has its video card). Times are from Jesse's diary. */
     .video-card {
@@ -344,6 +346,7 @@
       .hero-body { align-items: flex-start; padding-top: 104px; }
       .hero-body > div:first-child { max-width: calc(100% - 404px); }   /* card 340 + its 40 inset + 24 gap */
     }
+    @media (min-width: 1101px) and (max-width: 1190px) { .hero h1 { font-size: 5.2vw; } }
 
     /* ── STATEMENT + BENTO ── */
     .statement {
@@ -407,41 +410,69 @@
     }
 
     /* ── VALUE (WHY IT WORKS) ── */
+    /* Two options: Start Here or Growth Partner */
+    .path { background: var(--bg); padding-top: 40px; padding-bottom: 72px; }
+    .path-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .path-card { padding: 32px 30px; display: flex; flex-direction: column; align-items: flex-start; }
+    .path-card h2 { font-family: var(--head); font-size: clamp(24px, 2.2vw, 30px); font-weight: 500; line-height: 1.2; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .path-card p { font-size: 16px; line-height: 1.6; margin-bottom: 26px; text-wrap: balance; }
+    .path-card .btn { margin-top: auto; }
+    @media (max-width: 560px) { .path-grid { grid-template-columns: 1fr; } .path-card { padding: 26px 24px; } }
+
     .value { background: var(--bg); padding-top: 40px; }
 
     .value-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1.5fr;
-      gap: 20px;
+      /* each box shares its rows with its neighbour, so the icons and headings line up */
+      grid-template-rows: 1fr auto auto 1fr 20px 1fr auto auto 1fr;
+      gap: 0 20px;
       margin-top: 64px;
     }
 
     .value-card {
       padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / span 4;
+      justify-items: center;
+      text-align: center;
       min-height: 300px;
     }
 
-    .value-card svg { width: 46px; height: 46px; margin-bottom: auto; }
+    .value-card:nth-child(n+3) { grid-row: 6 / span 4; }
+
+    .value-card svg {
+      grid-row: 2;
+      width: 84px;
+      height: 84px;
+      padding: 20px;
+      border-radius: 50%;
+      background: rgba(226,97,31,0.12);
+      border: 1px solid rgba(226,97,31,0.45);
+      stroke: var(--accent);
+    }
+
+    .value-text { grid-row: 3; }
 
     .value-card h3 {
       font-family: var(--head);
       font-size: 21px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      margin: 72px 0 14px;
+      margin: 26px 0 12px;
+      text-wrap: balance;
     }
 
-    .value-card p { font-size: 15px; line-height: 1.7; }
+    .value-card p { font-size: 15px; line-height: 1.7; max-width: 300px; margin: 0 auto; text-wrap: balance; }
 
     .founder {
       grid-column: 3;
-      grid-row: 1 / span 2;
+      grid-row: 1 / -1;
       position: relative;
       border-radius: var(--radius);
       overflow: hidden;
-      min-height: 620px;
+      min-height: 660px;
     }
 
     .founder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
@@ -482,53 +513,69 @@
 
     .process-head p { color: var(--muted); font-size: 16px; max-width: 460px; justify-self: end; }
 
-    .steps {
+    /* Two columns; subgrid keeps the numbered steps level across both */
+    .ways {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
 
+    .way {
+      grid-row: span 6;
+      display: grid;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+      padding: 34px 32px 32px;
+    }
+
+    .way-head { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 28px; }
+
+    .way-head svg { width: 96px; height: 90px; flex-shrink: 0; }
+
+    .way h3 {
+      font-family: var(--head);
+      font-size: clamp(26px, 2.4vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .way-head p { font-size: 16px; line-height: 1.6; text-wrap: balance; }
+
     .step {
-      padding: 26px 24px 28px;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
     }
 
     .step-num {
       display: flex;
       align-items: center;
       gap: 10px;
+      height: 24px;
       color: var(--muted);
       font-size: 14px;
-      margin-bottom: 14px;
     }
 
     .step-num::before { content: ''; width: 7px; height: 7px; background: #6A6A6A; }
 
-    .step h3 {
+    .step h4 {
       font-family: var(--head);
-      font-size: 24px;
+      font-size: 19px;
       font-weight: 500;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-
-    .step .art { height: 190px; display: flex; align-items: center; justify-content: center; margin: 16px 0; }
-
-    .step .art svg { width: 170px; height: 160px; }
-
-    .step p { font-size: 15px; line-height: 1.7; margin-bottom: 12px; }
-
-    .step .price {
-      margin-top: auto;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-      font-size: 14.5px;
+      letter-spacing: -0.02em;
+      line-height: 24px;
       color: var(--text);
-      font-weight: 500;
+      margin-bottom: 6px;
     }
 
-    .step .price.free { color: var(--accent); }
+    .step p { font-size: 15px; line-height: 1.65; }
+
+    .way .btn { justify-self: start; align-self: end; margin-top: 12px; }
+
+    .ways-note { font-size: 14px; line-height: 1.6; color: var(--muted); text-align: center; margin-top: 28px; }
 
     /* ── TESTIMONIALS (DAY ONE DIARIES) ── */
     .testimonials {
@@ -798,6 +845,9 @@
 
     .faq-item.open .faq-answer { display: block; }
 
+    .faq-answer a { color: var(--text); }
+    .faq-answer strong { color: var(--text); font-weight: 500; }
+
     /* ── CTA BANNER ── */
     .cta-wrap { padding: 40px 12px 0; background: var(--bg); }
 
@@ -903,8 +953,8 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 1100px) {
       .nav-links { display: none; }
-      .value-grid { grid-template-columns: 1fr 1fr; }
-      .founder { grid-column: 1 / -1; grid-row: auto; min-height: 560px; }
+      .value-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr 20px 1fr auto auto 1fr 20px auto; }
+      .founder { grid-column: 1 / -1; grid-row: 11; min-height: 560px; }
       .video-card { position: relative; right: auto; bottom: auto; margin-top: 48px; }
       .hero-body { flex-direction: column; align-items: flex-start; }
       .hero { min-height: 0; }
@@ -916,7 +966,8 @@
       .hero-body { padding: 72px 8px 0; }
       .hero-photo { width: 100%; right: 0; opacity: 0.85; background-position: 70% 100%; background-size: auto 95%; }
       .process-head, .who-grid, .contact-grid { grid-template-columns: 1fr; gap: 24px; }
-      .steps { grid-template-columns: 1fr; }
+      .ways { grid-template-columns: 1fr; }
+      .way { grid-row: auto; grid-template-rows: none; }
       .process-head p { justify-self: start; }
       .facts { grid-template-columns: 1fr; }
       .case-card { min-height: 560px; }
@@ -938,9 +989,14 @@
       .nav .btn { padding: 10px 14px; font-size: 14px; }
       .hero-actions .btn { width: 100%; }
       .video-card { width: 100%; }
-      .value-grid, .steps { grid-template-columns: 1fr; }
-      .value-card { min-height: 0; }
-      .value-card h3 { margin-top: 40px; }
+      .value-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 20px; }
+      .way { padding: 26px 22px; }
+      .way-head svg { display: none; }
+      .way .btn { justify-self: stretch; }
+      .value-card, .value-card:nth-child(n+3) { grid-row: auto; grid-template-rows: none; min-height: 0; padding: 36px 24px; }
+      .value-card svg, .value-text { grid-row: auto; }
+      .value-card h3 { margin-top: 22px; }
+      .founder { grid-row: auto; }
       .t-card { flex-basis: 86vw; min-height: 440px; }
       .t-card.photo-top > img { height: 190px; }
       .t-track { margin-right: -16px; padding-right: 16px; }
@@ -956,13 +1012,9 @@
       .footer-bottom { flex-direction: column; }
     }
 
-    /* Italian labels are longer: keep the logo whole, and between 1101 and 1340px
-       drop the nav button (the same call-to-action sits in the hero) and tighten the links */
-    .nav > a:first-child { flex-shrink: 0; }
-    @media (min-width: 1101px) and (max-width: 1340px) {
-      .nav .btn { display: none; }
-      .nav-links a { padding: 7px 10px; font-size: 14px; }
-    }
+    /* Italian labels are longer, so the menu sits a little tighter */
+    @media (min-width: 1101px) and (max-width: 1260px) { .nav-links a { padding-left: 8px; padding-right: 8px; font-size: 14px; } }
+    @media (max-width: 350px) { .nav .btn { padding: 9px 11px; font-size: 13px; } }
   </style>
 </head>
 <body>
@@ -974,7 +1026,7 @@
       <a href="#"><img src="/AI-Ignite-EmberBurst-lockup-transparent.png" alt="AI Ignite" class="nav-logo" /></a>
       <ul class="nav-links">
         <li><a href="#" class="active">Home</a></li>
-        <li><a href="/start-here">Inizia qui</a></li>
+        <li><a href="/it/start-here">Inizia qui</a></li>
         <li><a href="#how">Come funziona</a></li>
         <li><a href="#diaries">Diari del Day One</a></li>
         <li><a href="#why">Chi sono</a></li>
@@ -986,15 +1038,14 @@
 
     <div class="hero-body container">
       <div>
-        <h1>Sai che l'AI potrebbe trasformare la tua attività. Solo che non sai da dove <em class="serif">iniziare.</em></h1>
-        <p class="hero-sub">In un solo giorno prendi confidenza con l'AI e porti a casa qualcosa di concreto, già costruito.</p>
+        <h1>Per le aziende guidate dal titolare: risparmia tempo e conquista più clienti con&nbsp;l'<em class="serif">AI.</em></h1>
         <div class="hero-actions">
           <a href="https://ai-ignite-assessment.vercel.app" class="btn">Fai la valutazione AI gratuita</a>
           <a href="#contact" class="btn btn-outline">Prenota una chiamata gratuita</a>
         </div>
-        <p class="hero-note">Circa 4 minuti (il questionario è in inglese), più 2 guide gratuite sull'AI direttamente nella tua casella email.</p>
+        <p class="hero-note">Non sai da dove iniziare? Fai la valutazione AI gratuita: 4 minuti (in inglese), più 2 guide gratuite direttamente nella tua casella email.</p>
       </div>
-      <a href="/day-one-diaries-jesse.html" class="video-card">
+      <a href="/it/day-one-diaries-jesse.html" class="video-card">
         <div class="day-card">
           <div class="day-head"><span>Il Day One di Jesse</span><span class="day-live"><i></i>Live</span></div>
           <ol class="day-steps">
@@ -1025,6 +1076,24 @@
     </div>
   </section>
 
+  <!-- ── TWO OPTIONS: START HERE OR GROWTH PARTNER ── -->
+  <section class="path">
+    <div class="container">
+      <div class="path-grid">
+        <div class="card path-card">
+          <h2>Sei alle prime armi con l'AI?</h2>
+          <p>Inizia qui: i video che meritano il tuo tempo.</p>
+          <a href="/it/start-here" class="btn btn-outline">Inizia qui</a>
+        </div>
+        <div class="card path-card">
+          <h2>Vuoi far crescere le vendite?</h2>
+          <p>Costruisci il tuo motore di contatti e vendite con chi l'ha già fatto, accelerato dall'AI.</p>
+          <a href="/it/growth" class="btn btn-outline">Growth Partner</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── WHY IT WORKS ── -->
   <section class="value" id="why">
     <div class="container">
@@ -1035,30 +1104,38 @@
       <div class="value-grid">
         <div class="card value-card">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3"/></svg>
-          <h3>Il tuo problema, non lo strumento</h3>
-          <p>Costruito attorno al problema della tua attività, non alle funzioni di uno strumento.</p>
+          <div class="value-text">
+            <h3>Il tuo problema, non lo strumento</h3>
+            <p>Costruito attorno al problema della tua attività, non alle funzioni di uno strumento.</p>
+          </div>
         </div>
         <div class="card value-card">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><rect x="5" y="9" width="30" height="22" rx="6"/><path d="M13 31l-4 8 10-8"/><path d="M22 17h22a0 0 0 010 0v16a5 5 0 01-5 5h-3l2 6-8-6h-8"/></svg>
-          <h3>Linguaggio semplice, sempre</h3>
-          <p>Niente gergo tecnico, nessuna conoscenza data per scontata. 25 anni di esperienza operativa nella stanza, non un modello teorico.</p>
+          <div class="value-text">
+            <h3>Linguaggio semplice, sempre</h3>
+            <p>Niente gergo tecnico, nessuna conoscenza data per scontata. 25 anni di esperienza operativa nella stanza, non un modello teorico.</p>
+          </div>
         </div>
         <div class="card value-card">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="24" cy="26" r="17"/><path d="M24 15v11l7 5M19 4h10M24 4v5"/></svg>
-          <h3>Pensato per chi non ha tempo</h3>
-          <p>Per imprenditori sommersi dal rumore, non per appassionati in cerca di complessità.</p>
+          <div class="value-text">
+            <h3>Pensato per chi non ha tempo</h3>
+            <p>Per imprenditori sommersi dal rumore, non per appassionati in cerca di complessità.</p>
+          </div>
         </div>
         <div class="card value-card">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><rect x="6" y="6" width="36" height="36" rx="9"/><path d="M15 25l6 6 12-14"/></svg>
-          <h3>Qualcosa che funziona, non una roadmap</h3>
-          <p>Te ne vai con uno strumento reale costruito in giornata e un team in grado di andare avanti da solo.</p>
+          <div class="value-text">
+            <h3>Qualcosa che funziona, non una roadmap</h3>
+            <p>Ottieni qualcosa che funziona già in giornata, non un piano per il futuro.</p>
+          </div>
         </div>
         <div class="founder">
           <img src="/Me.jpg" alt="Mark Calabro" />
           <div class="founder-overlay">
             <div class="founder-name">Mark Calabro</div>
             <div class="founder-role">Fondatore, AI Ignite</div>
-            <p class="founder-bio">Imprenditore con oltre 25 anni di esperienza nel creare e far crescere aziende guidate dai fondatori. Il suo punto di forza è tradurre l'AI in un linguaggio semplice e in risultati concreti per chi non ha tempo per la teoria.</p>
+            <p class="founder-bio">Imprenditore con oltre 25 anni di esperienza nel creare e far crescere aziende guidate dai fondatori. Il punto di forza di Mark è tradurre l'AI in un linguaggio semplice e in risultati concreti per chi non ha tempo per la teoria.</p>
             <ul class="exits">
               <li>Co-fondatore di <strong>OrderMate</strong>, acquisita da MSL Solutions (quotata all'ASX) per 7,5 milioni di dollari, con oltre 2 miliardi di dollari di transazioni annue in 2.400 locali</li>
               <li>Co-fondatore di <strong>HungryHungry</strong>, cresciuta fino a oltre 1.500 locali e poi fusa con MOBI per servire oltre 4.000 locali in 15 paesi</li>
@@ -1077,33 +1154,89 @@
       <div class="process-head">
         <div>
           <div class="label">Come funziona</div>
-          <h2 class="title">Da zero a<br />qualcosa di concreto, in <em class="serif">un giorno</em></h2>
+          <h2 class="title">Due modi per<br />lavorare <em class="serif">con me</em></h2>
         </div>
-        <p>Ogni percorso AI Ignite segue una progressione chiara: si parte da dove sei davvero, non da dove immaginiamo tu sia.</p>
+        <p>Parti da dove sei: alle prime armi con l'AI, o pronto a far crescere le vendite.</p>
       </div>
-      <div class="steps">
-        <div class="card step">
-          <div class="step-num">01</div>
-          <h3>Il tuo punto di partenza con l'AI</h3>
-          <div class="art"><svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="50" rx="62" ry="20"/><ellipse cx="85" cy="80" rx="62" ry="20"/><ellipse cx="85" cy="110" rx="62" ry="20"/></svg></div>
-          <p>Una valutazione gratuita di circa 4 minuti (in inglese). Vedi subito i risultati: una lettura onesta di dove ti trovi e un Day One costruito esattamente sul tuo punto di partenza, più due guide gratuite sull'AI. Mark legge personalmente ogni risposta e ti ricontatta direttamente.</p>
-          <div class="price free">Gratuita</div>
+      <div class="ways">
+        <div class="card way">
+          <div class="way-head">
+            <div>
+              <h3>Inizia con l'AI: Day&nbsp;One</h3>
+              <p>Da zero a qualcosa di concreto, in un giorno.</p>
+            </div>
+            <svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="64" rx="60" ry="22"/><ellipse cx="85" cy="96" rx="60" ry="22"/><ellipse cx="85" cy="80" rx="24" ry="62"/></svg>
+          </div>
+          <div class="step">
+            <div class="step-num">01</div>
+            <div>
+              <h4>Il tuo punto di partenza con l'AI</h4>
+              <p>Una valutazione gratuita di 4 minuti (in inglese). Vedi subito i risultati, più 2 guide gratuite.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div>
+              <h4>Una breve chiamata per prepararsi</h4>
+              <p>Un breve modulo, poi una chiamata di 30 minuti sui tuoi obiettivi.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div>
+              <h4>Il Day One nella tua sede</h4>
+              <p>Tu e fino a tre persone del tuo team. Niente teoria, niente slide. A fine giornata, qualcosa che funziona.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div>
+              <h4>Supporto dopo la giornata</h4>
+              <p>Rispondo alle tue domande mentre lo metti in pratica.</p>
+            </div>
+          </div>
+          <a href="https://ai-ignite-assessment.vercel.app" class="btn">Fai la valutazione AI gratuita</a>
         </div>
-        <div class="card step">
-          <div class="step-num">02</div>
-          <h3>Una breve chiamata per prepararsi</h3>
-          <div class="art"><svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="80" rx="62" ry="24"/><ellipse cx="85" cy="80" rx="62" ry="24" transform="rotate(60 85 80)"/><ellipse cx="85" cy="80" rx="62" ry="24" transform="rotate(-60 85 80)"/></svg></div>
-          <p>Un breve modulo (la data, chi sarà presente e alcuni semplici passaggi di configurazione), poi una chiamata individuale di 30 minuti sui tuoi obiettivi, così il Day One fila liscio fin dal primo minuto.</p>
-          <div class="price">Nessun onboarding lungo</div>
-        </div>
-        <div class="card step">
-          <div class="step-num">03</div>
-          <h3>Day One: si parte</h3>
-          <div class="art"><svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="64" rx="60" ry="22"/><ellipse cx="85" cy="96" rx="60" ry="22"/><ellipse cx="85" cy="80" rx="24" ry="62"/></svg></div>
-          <p>Un'intera giornata nella tua sede, con te e fino a tre persone del tuo team. Niente teoria, niente slide: sono al tuo fianco tutto il giorno, sul tuo lavoro reale, finché tutti sono in grado di proseguire da soli. Include un periodo di supporto successivo per telefono o messaggio.</p>
-          <div class="price">Su misura per la tua attività</div>
+        <div class="card way">
+          <div class="way-head">
+            <div>
+              <h3>Fai crescere le vendite: Growth&nbsp;Partner</h3>
+              <p>Il tuo motore di contatti e vendite, costruito da chi l'ha già fatto, accelerato dall'AI.</p>
+            </div>
+            <svg viewBox="0 0 170 160" fill="none" stroke="#7A7A7A" stroke-width="1.2"><ellipse cx="85" cy="80" rx="58" ry="22"/><ellipse cx="66" cy="80" rx="22" ry="58"/><ellipse cx="85" cy="80" rx="22" ry="58"/><ellipse cx="104" cy="80" rx="22" ry="58"/></svg>
+          </div>
+          <div class="step">
+            <div class="step-num">01</div>
+            <div>
+              <h4>Un caffè virtuale</h4>
+              <p>20 minuti per capire se siamo fatti per lavorare insieme.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <div>
+              <h4>Fare chiarezza</h4>
+              <p>Il tuo cliente ideale, e dove il tuo motore di contatti e vendite è debole.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <div>
+              <h4>Un piano di crescita in una pagina</h4>
+              <p>La lacuna più grande, più le vendite. Un solo numero da spostare.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <div>
+              <h4>Lo costruiamo, e resto al tuo fianco</h4>
+              <p>Un ritmo settimanale di priorità e responsabilità, con l'AI dove fa risparmiare tempo.</p>
+            </div>
+          </div>
+          <a href="/it/growth#coffee" class="btn">Prendiamo un caffè virtuale</a>
         </div>
       </div>
+      <p class="ways-note">Ti serve uno strumento per la gestione operativa? Lo realizzo tramite il mio partner di sviluppo.</p>
     </div>
   </section>
 
@@ -1125,35 +1258,35 @@
         </div>
       </div>
       <div class="t-track" id="t-track">
-        <a href="/day-one-diaries-jesse.html" class="card t-card photo-top">
+        <a href="/it/day-one-diaries-jesse.html" class="card t-card photo-top">
           <img src="/Jesse-Mark-selfie.jpg" alt="Mark con Jesse Cummins di Found Kitchens &amp; Joinery" style="object-position: 45% 15%;" />
           <span class="t-company">Found Kitchens &amp; Joinery</span>
           <p class="t-quote">"Ero entusiasta di avere il mio primo strumento funzionante e utile da mettere subito in pratica. Ho imparato TANTISSIMO."</p>
           <div class="t-who">Jesse Cummins<span>Found Kitchens &amp; Joinery</span></div>
-          <div class="t-read">Leggi il diario (in inglese) →</div>
+          <div class="t-read">Leggi il diario →</div>
         </a>
-        <a href="/day-one-diaries-collectiveplay.html" class="card t-card photo">
+        <a href="/it/day-one-diaries-collectiveplay.html" class="card t-card photo">
           <img src="/Mark-Steve.jpeg" alt="Mark con Steven Hallett durante il Day One di Collective Play" style="object-position: center 20%;" />
           <span class="t-company">Collective Play</span>
           <p class="t-quote">"Allineare il percorso con l'AI al nostro percorso di crescita, ma partendo prima dalle basi."</p>
           <div class="t-who">Steven Hallett<span>Collective Play, progettazione e allestimento per la prima infanzia</span></div>
-          <div class="t-read">Leggi il diario (in inglese) →</div>
+          <div class="t-read">Leggi il diario →</div>
         </a>
-        <a href="/day-one-diaries-emergingit.html" class="card t-card">
+        <a href="/it/day-one-diaries-emergingit.html" class="card t-card">
           <div class="t-top">
             <span class="t-company">EmergingIT</span>
           </div>
           <p class="t-quote">"Alla fine, nella stanza, tutti avevano capito la stessa cosa: non serviva un piano perfetto per cominciare. Bastava iniziare."</p>
           <div class="t-who">EmergingIT<span>IT gestito e sicurezza informatica (team di oltre 40 persone)</span></div>
-          <div class="t-read">Leggi il diario (in inglese) →</div>
+          <div class="t-read">Leggi il diario →</div>
         </a>
-        <a href="/day-one-diaries-inlineprojects.html" class="card t-card">
+        <a href="/it/day-one-diaries-inlineprojects.html" class="card t-card">
           <div class="t-top">
             <span class="t-company">In-Line Projects</span>
           </div>
           <p class="t-quote">"Può fare praticamente di tutto, ma devi dedicargli del tempo, e alla lunga quel tempo te lo fa risparmiare."</p>
           <div class="t-who">Daniel Hopper<span>In-Line Projects, costruzioni e gestione progetti</span></div>
-          <div class="t-read">Leggi il diario (in inglese) →</div>
+          <div class="t-read">Leggi il diario →</div>
         </a>
       </div>
     </div>
@@ -1171,7 +1304,7 @@
         <div class="case-inner">
           <div>
             <h3>Come Jesse ha costruito e messo online il suo primo strumento nel Day One</h3>
-            <a href="/day-one-diaries-jesse.html" class="btn btn-white">Leggi il diario (in inglese)</a>
+            <a href="/it/day-one-diaries-jesse.html" class="btn btn-white">Leggi il diario</a>
           </div>
           <div class="case-stats">
             <div><strong>1 giorno</strong><span>Da zero a uno strumento funzionante</span></div>
@@ -1192,7 +1325,7 @@
         </div>
         <div>
           <p>Gli imprenditori non restano indietro perché l'AI è complicata. Restano indietro perché hanno poco tempo, i consigli che ricevono sono generici e la tecnologia sembra pensata per qualcun altro.</p>
-          <p>Il settore non conta. Il punto ideale sono <strong>le PMI con circa 5–50 dipendenti</strong>, dove l'AI crea un vantaggio sproporzionato e quasi nessuno lo sta ancora sfruttando. Se vuoi un risultato concreto, non una presentazione strategica, questo fa per te.</p>
+          <p>Il settore non conta. Il punto ideale sono <strong>le PMI con circa 5–100 dipendenti</strong>, dove l'AI crea un vantaggio sproporzionato e quasi nessuno lo sta ancora sfruttando. Se vuoi un risultato concreto, non una presentazione strategica, questo fa per te.</p>
         </div>
       </div>
       <div class="facts">
@@ -1201,7 +1334,7 @@
           <p>è tutto ciò che serve per passare da zero a operativo, con le idee chiare sulla tua più grande opportunità con l'AI</p>
         </div>
         <div class="card fact">
-          <strong>5–50 dipendenti</strong>
+          <strong>5–100 dipendenti</strong>
           <p>è la fascia in cui l'AI crea un vantaggio sproporzionato, e quasi nessuno lo sta sfruttando</p>
         </div>
       </div>
@@ -1219,42 +1352,47 @@
 
         <div class="faq-item">
           <button class="faq-question">Come funziona, in pratica? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Si comincia con la valutazione gratuita: circa quattro minuti (il questionario è in inglese). Vedi subito i risultati e ricevi due guide gratuite sull'AI direttamente nella tua casella email. Mark legge personalmente ogni risposta e ti ricontatta direttamente, senza prenotazioni automatiche. Da lì, tu e Mark fate una chiamata per capire come potreste lavorare insieme: la forma giusta del percorso e l'investimento adeguato. Nessuna vendita forzata, nessuna pressione: solo un percorso chiaro verso il prossimo passo.</div>
+          <div class="faq-answer">Ci sono due modi per lavorare con me, a seconda di dove ti trovi.<br><br><strong>Sei alle prime armi con l'AI? Day One.</strong> Inizi con la valutazione gratuita di 4 minuti (in inglese) e ti ricontatto personalmente. Facciamo una chiamata di 30 minuti per definire i tuoi obiettivi, poi passo un'intera giornata nella tua sede, con te e fino a tre persone del tuo team. A fine giornata hai qualcosa di concreto che già funziona, e dopo resto a disposizione per le domande mentre lo metti in pratica.<br><br><strong>Vuoi far crescere le vendite? Growth Partner.</strong> Iniziamo con un caffè virtuale di 20 minuti per capire se siamo fatti per lavorare insieme. Da lì chiariamo chi è il tuo cliente ideale e prepariamo un piano di crescita in una pagina, con un solo numero da spostare. Poi costruiamo insieme il tuo motore di contatti e vendite, e resto al tuo fianco ogni settimana.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">Cos'è "Il tuo punto di partenza con l'AI"? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Una valutazione gratuita di circa 4 minuti (in inglese), il primo passo di ogni percorso AI Ignite. Vedi subito i risultati: dove ti trovi, se l'AI può davvero aiutare la tua attività in questo momento e un Day One consigliato, costruito esattamente sul tuo punto di partenza, più due guide gratuite sull'AI inviate via email. Mark legge personalmente ogni risposta e ti ricontatta direttamente. Se pensa di non poter aggiungere un valore reale, te lo dice. Niente gergo, niente consigli generici, niente vendita.</div>
+          <button class="faq-question">Cos'è la valutazione AI gratuita? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Si chiama Il tuo punto di partenza con l'AI ed è il primo passo prima di ogni Day One. Richiede circa 4 minuti (il questionario è in inglese).<br><br><strong>Vedi subito il tuo risultato.</strong> Ti mostra a che punto sei con l'AI e quale passo ti consiglio di fare dopo.<br><br><strong>Ricevi due guide gratuite via email.</strong> Una contiene le scorciatoie e i prompt per l'AI che uso io. L'altra è la serie di istruzioni che uso per le mie email, pronta da copiare nel tuo strumento AI. Entrambe sono in inglese.<br><br><strong>Leggo ogni risposta di persona.</strong> Poi ti ricontatto personalmente. Se penso di non poter aggiungere un valore reale, te lo dico.<br><br>Niente gergo e nessuna vendita forzata.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">A chi è rivolto? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Guidi un'attività da 1 a 50 persone, sei sempre di corsa e hai poco tempo per approfondire l'AI da solo. Forse qualcuno del tuo team si è già lanciato, ma non sei convinto che quel tempo sia produttivo. Forse i concorrenti stanno andando avanti, o qualcosa in azienda l'ha reso urgente. In ogni caso, non vuoi l'ennesimo strumento da capire da solo: vuoi qualcuno di cui ti fidi che accompagni te e il tuo team nel modo giusto, in un giorno, con qualcosa di concreto già costruito alla fine.</div>
+          <div class="faq-answer">A chi guida un'azienda di circa 5–100 persone, è sempre di corsa e vuole un risultato pratico. Di solito si tratta di una di queste due situazioni.<br><br><strong>Sai che l'AI è importante, ma non hai avuto il tempo di approfondirla davvero.</strong> Forse qualcuno del tuo team è già partito in quarta, o i concorrenti stanno prendendo il largo. Non vuoi l'ennesimo strumento da capire da solo. Vuoi qualcuno di cui ti fidi, che si sieda accanto a te e faccia funzionare qualcosa di concreto in un giorno.<br><br><strong>Vuoi crescere, ma la vendita continua a scivolare in fondo alla lista.</strong> Il passaparola ti ha portato fin qui, e ora la crescita si è appiattita. Vuoi qualcuno che l'abbia già fatto, che ti aiuti a costruire un motore di vendita e resti al tuo fianco.<br><br>Se hai un team più grande, non cerchiamo di formare tutti in una volta. Iniziamo con te e fino a tre persone, quelle più vicine al problema, e costruiamo da lì.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">Cosa succede prima del Day One? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Due cose semplici. Prima ti invio un breve modulo da compilare: la data che preferisci, chi sarà presente e con quale ruolo, e alcune semplici istruzioni di configurazione, tra cui verificare che tutti abbiano un abbonamento Claude attivo, così partiamo subito senza ritardi. Poi facciamo una breve chiamata individuale, circa 30 minuti, per parlare dei tuoi obiettivi per la giornata e assicurarci che sia tutto pronto, così il Day One fila liscio fin dal primo minuto. Tutto qui. Nessun onboarding lungo. Teniamo tutto semplice, così devi solo presentarti pronto a partire.</div>
+          <div class="faq-answer">Molto poco, e tengo tutto semplice. Una volta fatta la valutazione gratuita, e deciso insieme che il Day One fa per te, ci sono due cose da fare.<br><br><strong>Un breve modulo.</strong> Mi indichi la data che preferisci, chi sarà presente e di cosa si occupa. Cioè tu e fino a tre persone del tuo team. Include anche alcune semplici istruzioni di configurazione. Ogni partecipante avrà bisogno del proprio abbonamento a uno strumento AI, come Claude o ChatGPT.<br><br><strong>Una chiamata di 30 minuti.</strong> Parliamo dei tuoi obiettivi per la giornata e ci assicuriamo che sia tutto pronto, così quando arrivo possiamo metterci subito al lavoro.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">Cosa succede esattamente nel Day One? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Un'intera giornata nella tua sede, con le mani sul volante dal momento in cui ci sediamo. Niente teoria, niente slide. Sono accanto a te e al tuo team tutto il giorno: non faccio presentazioni, sto seduto al vostro fianco e mi assicuro che ogni persona capisca davvero e possa continuare a usare l'AI da sola appena me ne vado. Ci sei tu e fino a tre persone del tuo team, idealmente quelle più vicine al problema che vogliamo risolvere, senza bisogno di competenze tecniche. Iniziamo con una conversazione per capire bene la tua attività, poi passiamo la giornata a metterti in moto usando sempre il tuo lavoro reale, e chiudiamo con un quadro chiaro di dove l'AI può aiutarti di più e di cosa fare dopo.</div>
+          <div class="faq-answer">Un'intera giornata nella tua sede, con te e fino a tre persone del tuo team, idealmente quelle più vicine al problema che vogliamo risolvere. Niente teoria, niente slide e nessuna competenza tecnica richiesta. Sono seduto accanto a te tutto il giorno.<br><br><strong>Iniziamo confermando l'obiettivo.</strong> Conoscerò già i tuoi obiettivi grazie alla nostra chiamata di 30 minuti. Per prima cosa parliamo dell'attività e confermiamo insieme l'obiettivo della giornata, con tutti i presenti. Poi ci mettiamo al lavoro.<br><br><strong>Mani sul volante.</strong> Ognuno configura i propri strumenti e usa l'AI sul proprio lavoro, e insieme costruiamo qualcosa di concreto.<br><br><strong>Finisci con qualcosa che funziona.</strong> Avrai anche un quadro chiaro di dove l'AI aiuta di più e di cosa fare dopo, e il tuo team saprà come continuare a usarla quando me ne sarò andato.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">Con cosa ce ne andiamo? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Alla fine del Day One il tuo team è operativo con l'AI e sa usarla ogni giorno, hai un quadro chiaro di dove fa la differenza più grande e hai un processo pratico su cui continuare a costruire. Il Day One include un periodo di supporto successivo in cui sono disponibile per telefono o messaggio. L'obiettivo è che tu diventi autonomo, non dipendente.</div>
+          <button class="faq-question">Cosa ci portiamo a casa? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Quattro cose.<br><br><strong>Qualcosa di concreto, che già funziona.</strong> Costruito in giornata sul tuo lavoro, e pronto da usare.<br><br><strong>Un team più sicuro su come andare avanti con l'AI.</strong> Tutti i presenti hanno gli strumenti configurati, li hanno usati sul proprio lavoro e vedono dove portarli da qui in poi.<br><br><strong>Un quadro chiaro dei prossimi passi.</strong> Saprai dove l'AI fa la differenza più grande nella tua attività, e cosa fare per primo.<br><br><strong>Supporto mentre lo metti in pratica.</strong> Il Day One include un periodo di supporto successivo, in cui puoi chiamarmi o scrivermi per qualsiasi domanda.<br><br>L'obiettivo è che tu sia autonomo, non dipendente da me.</div>
         </div>
 
         <div class="faq-item">
-          <button class="faq-question">Cosa non è? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Non è un corso di formazione, un abbonamento software o una lunga consulenza. Non fa per te se cerchi qualcuno che gestisca l'AI al posto tuo in modo continuativo, o se vuoi un programma completo di trasformazione digitale. È una partenza rapida, mirata e pratica.</div>
+          <button class="faq-question">Cosa c'è dopo il Day One? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Lo decidi tu. Il Day One è completo in sé, e l'obiettivo è che tu possa andare avanti senza di me. Se vuoi altro aiuto, ci sono due modi per averlo.<br><br><strong>Far crescere le vendite.</strong> Con <a href="/it/growth">Growth Partner</a> lavoro al tuo fianco ogni settimana per costruire il tuo motore di contatti e vendite, con l'AI dove fa risparmiare tempo. Puoi anche iniziare direttamente da qui, senza fare prima il Day One.<br><br><strong>Far realizzare qualcosa per la gestione operativa.</strong> Se ti serve uno strumento o un sistema più grande per gestire l'azienda, lo realizzo tramite il mio partner di sviluppo.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">Per chi non è il Day One? <span class="faq-icon">+</span></button>
+          <div class="faq-answer">Probabilmente non fa per te se:<br><br><strong>Vuoi un corso di formazione.</strong> Il Day One è pratico e si svolge sul tuo lavoro, non in un'aula.<br><br><strong>Vuoi qualcuno che gestisca l'AI al posto tuo.</strong> L'obiettivo è che tu e il tuo team lo facciate da soli.<br><br><strong>Vuoi un programma completo di trasformazione digitale.</strong> Il Day One è una partenza rapida, mirata e pratica, non un lungo progetto di consulenza.<br><br>Ogni partecipante avrà bisogno del proprio abbonamento a uno strumento AI, come Claude o ChatGPT.<br><br>Hai dubbi? Fai la valutazione gratuita. Se penso di non poter aggiungere un valore reale, te lo dico.</div>
         </div>
 
         <div class="faq-item">
           <button class="faq-question">Come funzionano i prezzi? <span class="faq-icon">+</span></button>
-          <div class="faq-answer">Non esiste un prezzo unico, perché non esistono due aziende uguali. La valutazione del tuo punto di partenza con l'AI è sempre gratuita. Da lì, l'investimento per il Day One è su misura per la tua attività (dimensioni, team e ciò che vuoi ottenere dalla giornata) e troviamo insieme la soluzione giusta in una breve chiamata, così sai esattamente cosa ottieni prima di impegnarti.</div>
+          <div class="faq-answer">Dipende da ciò di cui hai bisogno, quindi non indico un prezzo fisso. Saprai sempre cosa ottieni e quanto costa prima di impegnarti in qualsiasi cosa.<br><br><strong>La valutazione.</strong> Sempre gratuita.<br><br><strong>Day One.</strong> Il prezzo dipende dalle dimensioni della tua azienda, da chi sarà presente e da cosa vuoi ottenere dalla giornata. Lo concordiamo in una breve chiamata dopo la valutazione, prima di fissare una data.<br><br><strong>Growth Partner.</strong> Iniziamo con un caffè virtuale di 20 minuti. Se sembra la soluzione giusta, mi prendo il tempo per capire dove si trova oggi la tua azienda e dove vuoi portarla. Poi concordiamo cosa comporta e quanto costa.</div>
         </div>
 
       </div>
@@ -1281,13 +1419,13 @@
     <div class="container contact-grid">
       <div>
         <div class="label">Preferisci parlarne prima?</div>
-        <h2 class="title" style="font-size: clamp(30px, 3.4vw, 44px);">Scrivi a Mark<br />per prenotare una chiamata</h2>
-        <p class="muted">Raccontagli qualcosa della tua attività e ti risponderà direttamente: niente prenotazioni automatiche, niente vendita. Oppure scrivi a <a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a>.</p>
+        <h2 class="title" style="font-size: clamp(30px, 3.4vw, 44px);">Scrivimi un messaggio<br />per prenotare una chiamata</h2>
+        <p class="muted">Raccontami qualcosa della tua attività e ti risponderò direttamente: niente prenotazioni automatiche, nessuna vendita forzata. Oppure scrivi a <a href="mailto:mark@aiignite.com.au">mark@aiignite.com.au</a>.</p>
       </div>
       <div>
         <div class="form-success" id="form-success">
           <p style="font-size:18px; color: var(--text); margin-bottom: 6px;">Messaggio inviato, grazie.</p>
-          <p>Mark ti ricontatterà a breve.</p>
+          <p>Ti ricontatterò a breve.</p>
         </div>
         <form class="contact-form" id="contact-form" action="https://formspree.io/f/xgobvnqe" method="POST">
           <input type="hidden" name="_subject" value="🇮🇹 ITALIAN SITE: new enquiry from aiignite.com.au/it" />
@@ -1304,7 +1442,7 @@
           </div>
           <div class="form-group">
             <label for="message">Messaggio</label>
-            <textarea id="message" name="message" placeholder="Raccontaci qualcosa della tua attività e di cosa speri di ottenere con l'AI…" required></textarea>
+            <textarea id="message" name="message" placeholder="Raccontami qualcosa della tua attività e di cosa speri di ottenere con l'AI…" required></textarea>
           </div>
           <button type="submit" class="btn form-submit">Invia messaggio</button>
         </form>
@@ -1323,19 +1461,20 @@
         <div>
           <h4>Come funziona</h4>
           <ul>
-            <li><a href="/start-here">Inizia qui</a></li>
+            <li><a href="/it/start-here">Inizia qui</a></li>
             <li><a href="https://ai-ignite-assessment.vercel.app">Valutazione AI gratuita (in inglese)</a></li>
-            <li><a href="#how">Day One</a></li>
+            <li><a href="#how">Come funziona</a></li>
+            <li><a href="/it/growth">Growth Partner</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
         <div>
           <h4>Diari del Day One</h4>
           <ul>
-            <li><a href="/day-one-diaries-jesse.html">Found Kitchens &amp; Joinery</a></li>
-            <li><a href="/day-one-diaries-collectiveplay.html">Collective Play</a></li>
-            <li><a href="/day-one-diaries-emergingit.html">EmergingIT</a></li>
-            <li><a href="/day-one-diaries-inlineprojects.html">In-Line Projects</a></li>
+            <li><a href="/it/day-one-diaries-jesse.html">Found Kitchens &amp; Joinery</a></li>
+            <li><a href="/it/day-one-diaries-collectiveplay.html">Collective Play</a></li>
+            <li><a href="/it/day-one-diaries-emergingit.html">EmergingIT</a></li>
+            <li><a href="/it/day-one-diaries-inlineprojects.html">In-Line Projects</a></li>
           </ul>
         </div>
         <div>
