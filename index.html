@@ -423,36 +423,55 @@
     .value-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1.5fr;
-      gap: 20px;
+      /* each box shares its rows with its neighbour, so the icons and headings line up */
+      grid-template-rows: 1fr auto auto 1fr 20px 1fr auto auto 1fr;
+      gap: 0 20px;
       margin-top: 64px;
     }
 
     .value-card {
       padding: 26px 24px;
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: 1 / span 4;
+      justify-items: center;
+      text-align: center;
       min-height: 300px;
     }
 
-    .value-card svg { width: 46px; height: 46px; margin-bottom: auto; }
+    .value-card:nth-child(n+3) { grid-row: 6 / span 4; }
+
+    .value-card svg {
+      grid-row: 2;
+      width: 84px;
+      height: 84px;
+      padding: 20px;
+      border-radius: 50%;
+      background: rgba(226,97,31,0.12);
+      border: 1px solid rgba(226,97,31,0.45);
+      stroke: var(--accent);
+    }
+
+    .value-text { grid-row: 3; }
 
     .value-card h3 {
       font-family: var(--head);
       font-size: 21px;
       font-weight: 500;
       letter-spacing: -0.02em;
-      margin: 72px 0 14px;
+      margin: 26px 0 12px;
+      text-wrap: balance;
     }
 
-    .value-card p { font-size: 15px; line-height: 1.7; }
+    .value-card p { font-size: 15px; line-height: 1.7; max-width: 300px; margin: 0 auto; text-wrap: balance; }
 
     .founder {
       grid-column: 3;
-      grid-row: 1 / span 2;
+      grid-row: 1 / -1;
       position: relative;
       border-radius: var(--radius);
       overflow: hidden;
-      min-height: 620px;
+      min-height: 660px;
     }
 
     .founder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
@@ -933,8 +952,8 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 1100px) {
       .nav-links { display: none; }
-      .value-grid { grid-template-columns: 1fr 1fr; }
-      .founder { grid-column: 1 / -1; grid-row: auto; min-height: 560px; }
+      .value-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr 20px 1fr auto auto 1fr 20px auto; }
+      .founder { grid-column: 1 / -1; grid-row: 11; min-height: 560px; }
       .video-card { position: relative; right: auto; bottom: auto; margin-top: 48px; }
       .hero-body { flex-direction: column; align-items: flex-start; }
       .hero { min-height: 0; }
@@ -969,12 +988,14 @@
       .nav .btn { padding: 10px 14px; font-size: 14px; }
       .hero-actions .btn { width: 100%; }
       .video-card { width: 100%; }
-      .value-grid { grid-template-columns: 1fr; }
+      .value-grid { grid-template-columns: 1fr; grid-template-rows: none; gap: 20px; }
       .way { padding: 26px 22px; }
       .way-head svg { display: none; }
       .way .btn { justify-self: stretch; }
-      .value-card { min-height: 0; }
-      .value-card h3 { margin-top: 40px; }
+      .value-card, .value-card:nth-child(n+3) { grid-row: auto; grid-template-rows: none; min-height: 0; padding: 36px 24px; }
+      .value-card svg, .value-text { grid-row: auto; }
+      .value-card h3 { margin-top: 22px; }
+      .founder { grid-row: auto; }
       .t-card { flex-basis: 86vw; min-height: 440px; }
       .t-card.photo-top > img { height: 190px; }
       .t-track { margin-right: -16px; padding-right: 16px; }
@@ -1078,23 +1099,31 @@
       <div class="value-grid">
         <div class="card value-card">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3"/></svg>
-          <h3>Your Problem, Not the Tool</h3>
-          <p>Structured around your business problem, not the capabilities of any tool.</p>
+          <div class="value-text">
+            <h3>Your Problem, Not the Tool</h3>
+            <p>Structured around your business problem, not the capabilities of any tool.</p>
+          </div>
         </div>
         <div class="card value-card">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><rect x="5" y="9" width="30" height="22" rx="6"/><path d="M13 31l-4 8 10-8"/><path d="M22 17h22a0 0 0 010 0v16a5 5 0 01-5 5h-3l2 6-8-6h-8"/></svg>
-          <h3>Plain Language Throughout</h3>
-          <p>No jargon, no assumption of prior knowledge. 25 years of operational experience in the room — not a theoretical framework.</p>
+          <div class="value-text">
+            <h3>Plain Language Throughout</h3>
+            <p>No jargon, no assumption of prior knowledge. 25 years of operational experience in the room&nbsp;— not a theoretical framework.</p>
+          </div>
         </div>
         <div class="card value-card">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="24" cy="26" r="17"/><path d="M24 15v11l7 5M19 4h10M24 4v5"/></svg>
-          <h3>Built for Time-Poor Owners</h3>
-          <p>For owners overwhelmed by the noise — not enthusiasts looking for complexity.</p>
+          <div class="value-text">
+            <h3>Built for Time-Poor Owners</h3>
+            <p>For owners overwhelmed by the noise&nbsp;— not enthusiasts looking for complexity.</p>
+          </div>
         </div>
         <div class="card value-card">
           <svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="1.5"><rect x="6" y="6" width="36" height="36" rx="9"/><path d="M15 25l6 6 12-14"/></svg>
-          <h3>Something Working, Not a Roadmap</h3>
-          <p>You leave with something working on the day, not a plan for later.</p>
+          <div class="value-text">
+            <h3>Something Working, Not a Roadmap</h3>
+            <p>You leave with something working on the day, not a plan for later.</p>
+          </div>
         </div>
         <div class="founder">
           <img src="Me.jpg" alt="Mark Calabro" />
